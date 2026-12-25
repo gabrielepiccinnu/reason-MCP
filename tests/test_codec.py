@@ -84,6 +84,8 @@ def test_luacodec_declares_both_surfaces():
     surfaces = rt.globals().remote_supported_control_surfaces()
     models = [surfaces[i].model for i in range(1, len(surfaces) + 1)]
     assert models == ["MCP", "MCP Mixer"]
+    # Without has_keyboard Reason does not offer the surface as Master Keyboard.
+    assert [bool(surfaces[i].has_keyboard) for i in (1, 2)] == [True, False]
     assert all(surfaces[i].source == CODEC.name for i in range(1, len(surfaces) + 1))
 
 
@@ -141,3 +143,13 @@ def test_non_ascii_text_is_sanitized(lua):
     g.remote_set_state(lua.table_from({1: idx}))
     t3 = [P.parse(m[1:-1]) for m in deliver_all(g)][0]
     assert t3.key == "T3" and all(32 <= ord(c) < 127 for c in t3.text)
+
+
+def test_track_name_overtakes_parameter_reports(lua):
+    g = lua.globals()
+    names = [f"V{n}" for n in range(1, 101)] + ["D15"]
+    for n in names:
+        g.state[item_index(lua, n)] = lua.table_from({"enabled": True, "name": n, "text": n})
+    g.remote_set_state(lua.table_from({i + 1: item_index(lua, n) for i, n in enumerate(names)}))
+    assert P.parse(to_list(g.remote_deliver_midi(104, 1)[1])[1:-1]).key == "D15"
+    assert len(deliver_all(g)) == 100

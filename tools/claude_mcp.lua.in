@@ -27,21 +27,25 @@ local first = {}   -- kind -> item index of slot 1
 local kind_of = {} -- item index -> kind
 local slot_of = {} -- item index -> slot
 local dirty = {}
-local dirty_list = {}
+-- Deltas and texts (track name, device scope, positions) overtake the hundreds of
+-- parameter reports that follow every track change.
+local urgent = {list={}, head=1, tail=0}
+local normal = {list={}, head=1, tail=0}
 local pong_pending = false
 local MAX_NAME = 48
 local MAX_TEXT = 40
 local MAX_SENT = 8    -- state messages per remote_deliver_midi call
 local MAX_TRIES = 48  -- items examined per call (disabled ones are skipped cheaply)
 local reported = {}   -- item index -> last enabled flag sent to the host
-local dirty_head = 1
-local dirty_tail = 0
 
 local function mark(index)
-	if kind_of[index] ~= nil and not dirty[index] then
+	local kind = kind_of[index]
+	if kind ~= nil and not dirty[index] then
 		dirty[index] = true
-		dirty_tail = dirty_tail + 1
-		dirty_list[dirty_tail] = index
+		local q = normal
+		if kind == KIND_D or kind == KIND_T then q = urgent end
+		q.tail = q.tail + 1
+		q.list[q.tail] = index
 	end
 end
 
@@ -49,11 +53,7 @@ local last_index = 0
 
 local function mark_all()
 	for index = first[KIND_B] or 1, last_index do
-		if not dirty[index] then
-			dirty[index] = true
-			dirty_tail = dirty_tail + 1
-			dirty_list[dirty_tail] = index
-		end
+		mark(index)
 	end
 end
 
@@ -184,7 +184,7 @@ function remote_deliver_midi(max_bytes, port)
 	if debug_pending then
 		debug_pending = false
 		local info = "mb=" .. tostring(max_bytes) .. " port=" .. tostring(port) .. " calls=" .. deliver_calls ..
-			" dirty=" .. (dirty_tail - dirty_head + 1)
+			" dirty=" .. (urgent.tail - urgent.head + normal.tail - normal.head + 2)
 		table.insert(events, remote.make_midi("F0 7D 43 4D 12 " .. hexstr(info, 120) .. " F7"))
 	end
 	if pong_pending then
@@ -196,12 +196,14 @@ function remote_deliver_midi(max_bytes, port)
 	-- Reason aborts callbacks that run "too many instructions": bound the work per call.
 	-- Reason's Lua sandbox has no pcall; errors surface in the Control Surfaces dialog.
 	local sent, tries = 0, 0
-	while dirty_head <= dirty_tail and tries < MAX_TRIES and sent < MAX_SENT
+	while (urgent.head <= urgent.tail or normal.head <= normal.tail) and tries < MAX_TRIES and sent < MAX_SENT
 		and (sent == 0 or budget > MAX_NAME + MAX_TEXT + 16) do
 		tries = tries + 1
-		local index = dirty_list[dirty_head]
-		dirty_list[dirty_head] = nil
-		dirty_head = dirty_head + 1
+		local q = normal
+		if urgent.head <= urgent.tail then q = urgent end
+		local index = q.list[q.head]
+		q.list[q.head] = nil
+		q.head = q.head + 1
 		dirty[index] = nil
 		local ev = state_message(index)
 		if ev ~= nil then
@@ -210,10 +212,11 @@ function remote_deliver_midi(max_bytes, port)
 			sent = sent + 1
 		end
 	end
-	if dirty_head > dirty_tail then
-		dirty_list = {}
-		dirty_head = 1
-		dirty_tail = 0
+	if urgent.head > urgent.tail then
+		urgent.head, urgent.tail = 1, 0
+	end
+	if normal.head > normal.tail then
+		normal.head, normal.tail = 1, 0
 	end
 	return events
 end

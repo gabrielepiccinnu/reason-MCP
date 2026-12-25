@@ -184,7 +184,9 @@ def reason_status() -> dict:
     if out["main"].get("connected"):
         scope = MAIN.get(SCOPE_SLOT_MAIN)
         out["device_scope"] = _scope_name(scope.text) if scope and scope.enabled else None
-        for name in ("Document Name", "Target Track Name", "Tempo BPM", "Tempo Decimal", "Bar Position",
+        if MAIN.find("Target Track Name") is not None:
+            out["Target Track Name"] = _track_item(MAIN).text
+        for name in ("Document Name", "Tempo BPM", "Tempo Decimal", "Bar Position",
                      "Beat Position", "Play", "Record", "Loop On/Off", "Click On/Off", "Reason Version"):
             item = MAIN.find(name)
             if item is not None:
@@ -385,6 +387,18 @@ def set_loop(left_bar: int, right_bar: int, enabled: bool | None = None) -> dict
 # --------------------------------------------------------------------------------------------
 
 
+TRACK_CHANGE_TIMEOUT = 1.5  # seconds; the codec sends the track name ahead of other reports
+
+
+def _track_item(link):
+    """Item whose text is the selected track's name.
+
+    Reason 14 reports a track change on 'Target Track (Delta)' but not on 'Target Track Name'.
+    """
+    delta = link.find("Target Track (Delta)")
+    return delta if delta is not None and delta.text else _require(link, "Target Track Name")
+
+
 @mcp.tool()
 def select_track(direction: str = "", name: str = "", max_steps: int = 128) -> dict:
     """Select the target track: direction 'next'/'prev', or search by (partial) track name.
@@ -395,34 +409,34 @@ def select_track(direction: str = "", name: str = "", max_steps: int = 128) -> d
         _press(link, item)
         time.sleep(0.15)
         link.request_dump()
-        return {"track": (link.find("Target Track Name") or item).text, "device_scope": _scope_name(link.get(SCOPE_SLOT_MAIN).text)}
+        return {"track": _track_item(link).text, "device_scope": _scope_name(link.get(SCOPE_SLOT_MAIN).text)}
     if not name:
         raise ValueError("give direction or name")
     wanted = name.lower()
-    track = _require(link, "Target Track Name")
+    track = _track_item(link)
     if wanted in track.text.lower():
         return {"track": track.text}
-    # Walk to the top, then down through every track once.
+    # Walk to the top, then down, checking every track on the way.
     delta = link.find("Target Track (Delta)")
-    seen = []
+    seen = [track.text]
     for step in ("prev", "next"):
         for _ in range(max_steps):
-            before = link.find("Target Track Name").text
-            t0 = time.monotonic()
+            before = link.get(track.key).text
             if delta is not None and delta.kind == P.KIND_DELTA:
                 _nudge(link, delta, -1 if step == "prev" else 1)
             else:
                 _press(link, _require(link, "Target Previous Track" if step == "prev" else "Target Next Track"))
-            current = _settled(link, track.key, t0)
-            text = current.text if current else before
-            if step == "next":
+            # The codec echoes the old name first, so wait for a different one.
+            if not link.wait_for(lambda s: s.items[track.key].text != before, timeout=TRACK_CHANGE_TIMEOUT):
+                break  # end of the list
+            text = link.get(track.key).text
+            if text not in seen:
                 seen.append(text)
-                if wanted in text.lower():
-                    time.sleep(0.1)
-                    link.request_dump()
-                    return {"track": text, "device_scope": _scope_name(link.get(SCOPE_SLOT_MAIN).text)}
-            if text == before:
-                break
+            if wanted in text.lower():
+                time.sleep(0.1)
+                link.request_dump()
+                scope = link.get(SCOPE_SLOT_MAIN)
+                return {"track": text, "device_scope": _scope_name(scope.text) if scope else None}
     raise ValueError(f"no track matching '{name}'. Tracks seen: {seen}")
 
 

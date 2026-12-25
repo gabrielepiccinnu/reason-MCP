@@ -32,6 +32,8 @@ class FakeReason:
         self.sync(list(self.rem))
 
     def text(self, r):
+        if "names" in r:
+            return r["names"][r["v"]]
         return r.get("fmt", "{:g}").format(r["v"]) if "v" in r else r.get("text", "")
 
     def sync(self, changed):
@@ -106,6 +108,8 @@ def reason(monkeypatch):
     link.inp = object()
     monkeypatch.setattr(server, "MAIN", link)
     monkeypatch.setitem(server.SURFACES, "main", link)
+    # Never talk to a Reason that happens to be running on this machine.
+    monkeypatch.setitem(server.SURFACES, "mixer", SurfaceLink("mixer", "no such port", "no such port"))
     monkeypatch.setattr(link, "request_dump", lambda settle=0: None)
     monkeypatch.setattr(link, "wait_quiet", lambda quiet=0, timeout=0: None)
     return fake
@@ -144,3 +148,15 @@ def test_play_notes_sends_on_and_off(reason):
     server.play_notes([{"note": "C4", "start": 0, "length": 0.01}], bpm=6000)
     kinds = [(m.type, m.note) for m in reason.notes]
     assert ("note_on", 60) in kinds and ("note_off", 60) in kinds
+
+
+def test_select_track_by_name_uses_the_delta_item(reason):
+    """'Target Track Name' stays stale after a track change in Reason 14."""
+    slot = server.CATALOG["scopes"]["Reason Document"]["items"]["Target Track (Delta)"]["slot"]
+    index = reason.index[f"D{slot}"]
+    names = ["DRUMS", "RUMBLE", "SEQ"]
+    reason.rem[index] = {"name": "Target Track (Delta)", "names": names, "v": 2, "min": 0, "max": 2}
+    reason.sync([index])
+    assert server.select_track(name="drums")["track"] == "DRUMS"
+    assert server.select_track(name="rumble")["track"] == "RUMBLE"
+    assert server.reason_status()["Target Track Name"] == "RUMBLE"
