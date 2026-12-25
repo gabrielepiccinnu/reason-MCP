@@ -8,11 +8,14 @@ Sources (read-only):
 Usage:
   python tools/generate.py [--reason "C:/Program Files/Propellerhead/Reason 13"]
                            [--strings path/to/strset.txt]
+On macOS --reason may be the app bundle, e.g. "/Applications/Reason 14.app".
+Without --reason the newest installed Reason is used.
 """
 
 import argparse
 import json
 import re
+import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -24,7 +27,7 @@ MANUFACTURER = "Claude"
 MODEL_MAIN = "MCP"
 MODEL_MIXER = "MCP Mixer"
 
-# Scopes that are not Reason 13 (Record / Essentials / old casing).
+# Scopes current Reason does not use (Record / Essentials / the old all-caps Thor spelling).
 SKIP_SCOPE = re.compile(r"^(Record |Reason Essentials |THOR Polysonic)")
 DOCUMENT = "Reason Document"
 MASTER = "Reason Master Section"
@@ -105,13 +108,15 @@ def parse_maps(map_dir, codecs):
         for line in txt.split("\n"):
             parts = line.split("\t")
             if parts[0] == "Scope" and len(parts) > 2:
+                if SKIP_SCOPE.match(parts[2].strip()):
+                    # Skip before folding: "THOR Polysonic..." must not become the spelling of "Thor Polysonic...".
+                    scope = None
+                    continue
                 scope = spelling.setdefault(parts[2].strip().lower(), parts[2].strip())
                 SCOPE_MANUFACTURER.setdefault(scope, parts[1].strip())
             elif parts[0] == "Map" and len(parts) > 3 and scope:
                 surface, remotable = parts[1].strip(), parts[3].strip()
                 if not remotable or remotable.startswith('"') or "=" in remotable:
-                    continue
-                if SKIP_SCOPE.match(scope):
                     continue
                 kind = items.get(surface)
                 if kind is None:
@@ -134,30 +139,52 @@ def classify(remotable, kinds):
     return "button" if BUTTON_HINT.search(remotable) else "value"
 
 
-def is_builtin(scope):
-    return not scope.startswith("se.")
+def default_reason():
+    """Newest installed Reason, or None."""
+    if sys.platform == "darwin":
+        found = Path("/Applications").glob("Reason [0-9]*.app")
+    else:
+        found = Path("C:/Program Files/Propellerhead").glob("Reason [0-9]*")
+    return max(found, key=reason_version, default=None)
+
+
+def reason_version(path):
+    m = re.search(r"Reason (\d+)", path.name)
+    return int(m.group(1)) if m else 0
+
+
+def remote_root(reason):
+    """Folder with DefaultCodecs/DefaultMaps for an install folder (Windows) or app bundle (macOS)."""
+    return reason / "Contents" / "Resources" / "Remote" if reason.suffix == ".app" else reason / "Remote"
+
+
+def default_device_cache(reason):
+    shared = "/Library/Application Support" if reason.suffix == ".app" else "C:/ProgramData"
+    return Path(shared) / "Propellerhead Software" / "SharedResources" / f"Reason_{reason_version(reason)}" / "DeviceCache"
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--reason", default="C:/Program Files/Propellerhead/Reason 13")
+    ap.add_argument("--reason", type=Path, default=default_reason(), help="Install folder or .app bundle")
     ap.add_argument("--strings", help="Sorted unique strings from Reason.exe (one per line) for validation")
-    ap.add_argument("--device-cache", default="C:/ProgramData/Propellerhead Software/SharedResources/Reason_13/DeviceCache")
+    ap.add_argument("--device-cache", type=Path, help="Default: the DeviceCache of that Reason version")
     args = ap.parse_args()
+    if args.reason is None:
+        ap.error("no Reason installation found; pass --reason")
 
-    remote = Path(args.reason) / "Remote"
+    remote = remote_root(args.reason)
+    if not (remote / "DefaultMaps").is_dir():
+        ap.error(f"no Remote maps in {remote}")
     codecs = parse_lua_codecs(remote / "DefaultCodecs")
     codecs.update(parse_midi_codecs(remote / "DefaultCodecs"))
     usage = parse_maps(remote / "DefaultMaps", codecs)
 
     known = None
-    known_lower = {}
     if args.strings:
         known = set(Path(args.strings).read_text(encoding="utf-8", errors="replace").split("\n"))
-        known_lower = {s.lower(): s for s in known}
 
     # Built-in Rack Extensions ship their authoritative remote names in motherboard_def.lua.
-    cache = Path(args.device_cache)
+    cache = args.device_cache or default_device_cache(args.reason)
     re_scopes = {"Alligator": "Alligator", "Pulverizer": "Pulveriser", "TheEcho": "The Echo"}
     chart_items = {}
     for folder, scope in re_scopes.items():
@@ -169,14 +196,14 @@ def main():
                 usage[scope][name]  # ensure present; kind falls back to name heuristics
 
     def resolve(scope, name):
-        """Return the verified spelling of a remotable item, or None to drop it."""
-        # Unknown names are kept: shipped Reason 13 maps contain unverifiable names too. The
-        # real hazard is a case variant of one item ("remotable item already mapped in this scope").
+        """Return the spelling to map for a remotable item, or None to drop it."""
+        # Case variants of one item must collapse into one ("remotable item already mapped in this
+        # scope"). Reason's own maps are the best source, so the variant they use most wins; the
+        # strings of the binary only break ties (they also hold unrelated words like "release").
         if re.fullmatch(r"\d+", name):
             return None
-        if known is None or not is_builtin(scope) or name in known:
-            return name
-        return known_lower.get(name.lower(), name)
+        variants = [n for n in usage[scope] if n.lower() == name.lower()]
+        return max(variants, key=lambda n: (sum(usage[scope][n].values()), known is not None and n in known, n))
 
     # Reason Document items found in Reason.exe that no bundled map uses.
     extra_doc = {

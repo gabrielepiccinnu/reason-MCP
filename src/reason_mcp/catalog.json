@@ -2886,7 +2886,7 @@
      "kind": "value",
      "slot": 25
     },
-    "middle": {
+    "Middle": {
      "kind": "value",
      "slot": 26
     },
@@ -6012,7 +6012,7 @@
   "ReBirth Input Machine": {
    "surface": "main",
    "items": {
-    "active": {
+    "Active": {
      "kind": "button",
      "slot": 37
     },
@@ -7094,11 +7094,11 @@
      "kind": "value",
      "slot": 7
     },
-    "Move Loop One bar Left": {
+    "Move Loop One Bar Left": {
      "kind": "button",
      "slot": 9
     },
-    "Move Loop One bar Right": {
+    "Move Loop One Bar Right": {
      "kind": "button",
      "slot": 10
     },
@@ -7118,7 +7118,7 @@
      "kind": "button",
      "slot": 14
     },
-    "Punched-In": {
+    "Punched-in": {
      "kind": "value",
      "slot": 8
     },
@@ -12338,7 +12338,7 @@
      "kind": "value",
      "slot": 31
     },
-    "ENVELOPE": {
+    "Envelope": {
      "kind": "value",
      "slot": 32
     },
@@ -12428,6 +12428,1419 @@
     }
    }
   },
+  "Thor Polysonic Synthesizer": {
+   "surface": "main",
+   "items": {
+    "Amp Env Attack": {
+     "kind": "value",
+     "slot": 23
+    },
+    "Amp Env Decay": {
+     "kind": "value",
+     "slot": 24
+    },
+    "Amp Env Gate Trig On": {
+     "kind": "button",
+     "slot": 37
+    },
+    "Amp Env Release": {
+     "kind": "value",
+     "slot": 25
+    },
+    "Amp Env Sustain": {
+     "kind": "value",
+     "slot": 26
+    },
+    "Amplifier Gain": {
+     "kind": "value",
+     "slot": 27
+    },
+    "Amplifier Pan": {
+     "kind": "value",
+     "slot": 28
+    },
+    "Amplifier Velocity": {
+     "kind": "value",
+     "slot": 29
+    },
+    "Button 1": {
+     "kind": "value",
+     "slot": 30
+    },
+    "Button 1 MIDI Key On": {
+     "kind": "button",
+     "slot": 38
+    },
+    "Button 2": {
+     "kind": "value",
+     "slot": 31
+    },
+    "Button 2 MIDI Key On": {
+     "kind": "button",
+     "slot": 39
+    },
+    "Chorus Amt": {
+     "kind": "value",
+     "slot": 32
+    },
+    "Chorus Delay": {
+     "kind": "value",
+     "slot": 33
+    },
+    "Chorus Dry Wet": {
+     "kind": "value",
+     "slot": 34
+    },
+    "Chorus Feedback": {
+     "kind": "value",
+     "slot": 35
+    },
+    "Chorus On": {
+     "kind": "value",
+     "slot": 36
+    },
+    "Chorus Rate": {
+     "kind": "value",
+     "slot": 37
+    },
+    "Delay Amt": {
+     "kind": "value",
+     "slot": 38
+    },
+    "Delay Dry Wet": {
+     "kind": "value",
+     "slot": 39
+    },
+    "Delay Feedback": {
+     "kind": "value",
+     "slot": 40
+    },
+    "Delay On": {
+     "kind": "value",
+     "slot": 41
+    },
+    "Delay Rate": {
+     "kind": "value",
+     "slot": 42
+    },
+    "Delay Sync": {
+     "kind": "value",
+     "slot": 43
+    },
+    "Delay Time": {
+     "kind": "value",
+     "slot": 44
+    },
+    "Device Name": {
+     "kind": "text",
+     "slot": 7
+    },
+    "Filter 1 Drive": {
+     "kind": "value",
+     "slot": 45
+    },
+    "Filter 1 Env Amount": {
+     "kind": "value",
+     "slot": 46
+    },
+    "Filter 1 Env Invert": {
+     "kind": "button",
+     "slot": 40
+    },
+    "Filter 1 Freq": {
+     "kind": "value",
+     "slot": 47
+    },
+    "Filter 1 Kbd": {
+     "kind": "value",
+     "slot": 48
+    },
+    "Filter 1 Param X": {
+     "kind": "value",
+     "slot": 49
+    },
+    "Filter 1 Param Y": {
+     "kind": "value",
+     "slot": 50
+    },
+    "Filter 1 Res": {
+     "kind": "value",
+     "slot": 51
+    },
+    "Filter 1 Self Osc": {
+     "kind": "button",
+     "slot": 41
+    },
+    "Filter 1 Type": {
+     "kind": "value",
+     "slot": 52
+    },
+    "Filter 1 Velocity": {
+     "kind": "value",
+     "slot": 53
+    },
+    "Filter 2 Drive": {
+     "kind": "value",
+     "slot": 54
+    },
+    "Filter 2 Env Amount": {
+     "kind": "value",
+     "slot": 55
+    },
+    "Filter 2 Env Invert": {
+     "kind": "button",
+     "slot": 42
+    },
+    "Filter 2 Freq": {
+     "kind": "value",
+     "slot": 56
+    },
+    "Filter 2 Kbd": {
+     "kind": "value",
+     "slot": 57
+    },
+    "Filter 2 Param X": {
+     "kind": "value",
+     "slot": 58
+    },
+    "Filter 2 Param Y": {
+     "kind": "value",
+     "slot": 59
+    },
+    "Filter 2 Res": {
+     "kind": "value",
+     "slot": 60
+    },
+    "Filter 2 Self Osc": {
+     "kind": "button",
+     "slot": 43
+    },
+    "Filter 2 Type": {
+     "kind": "value",
+     "slot": 61
+    },
+    "Filter 2 Velocity": {
+     "kind": "value",
+     "slot": 62
+    },
+    "Filter 3 Drive": {
+     "kind": "value",
+     "slot": 63
+    },
+    "Filter 3 Freq": {
+     "kind": "value",
+     "slot": 64
+    },
+    "Filter 3 Global Env Amount": {
+     "kind": "value",
+     "slot": 65
+    },
+    "Filter 3 Global Env Invert": {
+     "kind": "button",
+     "slot": 44
+    },
+    "Filter 3 Kbd": {
+     "kind": "value",
+     "slot": 66
+    },
+    "Filter 3 Param X": {
+     "kind": "value",
+     "slot": 67
+    },
+    "Filter 3 Param Y": {
+     "kind": "value",
+     "slot": 68
+    },
+    "Filter 3 Res": {
+     "kind": "value",
+     "slot": 69
+    },
+    "Filter 3 Self Osc": {
+     "kind": "button",
+     "slot": 45
+    },
+    "Filter 3 Type": {
+     "kind": "value",
+     "slot": 70
+    },
+    "Filter 3 Velocity": {
+     "kind": "value",
+     "slot": 71
+    },
+    "Filter Env Attack": {
+     "kind": "value",
+     "slot": 72
+    },
+    "Filter Env Decay": {
+     "kind": "value",
+     "slot": 73
+    },
+    "Filter Env Gate Trig On": {
+     "kind": "value",
+     "slot": 74
+    },
+    "Filter Env Release": {
+     "kind": "value",
+     "slot": 75
+    },
+    "Filter Env Sustain": {
+     "kind": "value",
+     "slot": 76
+    },
+    "Filter2ToAmplifier Enable": {
+     "kind": "button",
+     "slot": 46
+    },
+    "Global Env Attack": {
+     "kind": "value",
+     "slot": 77
+    },
+    "Global Env Decay": {
+     "kind": "value",
+     "slot": 78
+    },
+    "Global Env Delay": {
+     "kind": "value",
+     "slot": 79
+    },
+    "Global Env Gate Trig On": {
+     "kind": "value",
+     "slot": 80
+    },
+    "Global Env Hold": {
+     "kind": "value",
+     "slot": 81
+    },
+    "Global Env Loop": {
+     "kind": "value",
+     "slot": 82
+    },
+    "Global Env Release": {
+     "kind": "value",
+     "slot": 83
+    },
+    "Global Env Sustain": {
+     "kind": "value",
+     "slot": 84
+    },
+    "Global Env Tempo Sync": {
+     "kind": "button",
+     "slot": 47
+    },
+    "Key Mode": {
+     "kind": "value",
+     "slot": 85
+    },
+    "LFO 1 Delay": {
+     "kind": "value",
+     "slot": 86
+    },
+    "LFO 1 KbdFollow": {
+     "kind": "value",
+     "slot": 87
+    },
+    "LFO 1 Key Sync": {
+     "kind": "value",
+     "slot": 88
+    },
+    "LFO 1 Rate": {
+     "kind": "value",
+     "slot": 89
+    },
+    "LFO 1 Tempo Sync": {
+     "kind": "value",
+     "slot": 90
+    },
+    "LFO 1 Waveform": {
+     "kind": "value",
+     "slot": 91
+    },
+    "LFO 2 Delay": {
+     "kind": "value",
+     "slot": 92
+    },
+    "LFO 2 Key Sync": {
+     "kind": "value",
+     "slot": 93
+    },
+    "LFO 2 Rate": {
+     "kind": "value",
+     "slot": 94
+    },
+    "LFO 2 Tempo Sync": {
+     "kind": "button",
+     "slot": 48
+    },
+    "LFO 2 Waveform": {
+     "kind": "value",
+     "slot": 95
+    },
+    "Master Level": {
+     "kind": "value",
+     "slot": 96
+    },
+    "Mod 1 Dest": {
+     "kind": "value",
+     "slot": 97
+    },
+    "Mod 1 Dest Amount": {
+     "kind": "value",
+     "slot": 98
+    },
+    "Mod 1 Scale Amount": {
+     "kind": "value",
+     "slot": 99
+    },
+    "Mod 1 Source": {
+     "kind": "value",
+     "slot": 100
+    },
+    "Mod 10 Dest 2 Amount": {
+     "kind": "value",
+     "slot": 101
+    },
+    "Mod 10 Dest Amount": {
+     "kind": "value",
+     "slot": 102
+    },
+    "Mod 10 Scale Amount": {
+     "kind": "value",
+     "slot": 103
+    },
+    "Mod 11 Dest 2 Amount": {
+     "kind": "value",
+     "slot": 104
+    },
+    "Mod 11 Dest Amount": {
+     "kind": "value",
+     "slot": 105
+    },
+    "Mod 11 Scale Amount": {
+     "kind": "value",
+     "slot": 106
+    },
+    "Mod 12 Dest Amount": {
+     "kind": "value",
+     "slot": 107
+    },
+    "Mod 12 Scale 2 Amount": {
+     "kind": "value",
+     "slot": 108
+    },
+    "Mod 12 Scale Amount": {
+     "kind": "value",
+     "slot": 109
+    },
+    "Mod 13 Dest Amount": {
+     "kind": "value",
+     "slot": 110
+    },
+    "Mod 13 Scale 2 Amount": {
+     "kind": "value",
+     "slot": 111
+    },
+    "Mod 13 Scale Amount": {
+     "kind": "value",
+     "slot": 112
+    },
+    "Mod 2 Dest": {
+     "kind": "value",
+     "slot": 113
+    },
+    "Mod 2 Dest Amount": {
+     "kind": "value",
+     "slot": 114
+    },
+    "Mod 2 Scale Amount": {
+     "kind": "value",
+     "slot": 115
+    },
+    "Mod 2 Source": {
+     "kind": "value",
+     "slot": 116
+    },
+    "Mod 3 Dest": {
+     "kind": "value",
+     "slot": 117
+    },
+    "Mod 3 Dest Amount": {
+     "kind": "value",
+     "slot": 118
+    },
+    "Mod 3 Scale Amount": {
+     "kind": "value",
+     "slot": 119
+    },
+    "Mod 3 Source": {
+     "kind": "value",
+     "slot": 120
+    },
+    "Mod 4 Dest": {
+     "kind": "value",
+     "slot": 121
+    },
+    "Mod 4 Dest Amount": {
+     "kind": "value",
+     "slot": 122
+    },
+    "Mod 4 Scale Amount": {
+     "kind": "value",
+     "slot": 123
+    },
+    "Mod 4 Source": {
+     "kind": "value",
+     "slot": 124
+    },
+    "Mod 5 Dest": {
+     "kind": "value",
+     "slot": 125
+    },
+    "Mod 5 Dest Amount": {
+     "kind": "value",
+     "slot": 126
+    },
+    "Mod 5 Scale Amount": {
+     "kind": "value",
+     "slot": 127
+    },
+    "Mod 5 Source": {
+     "kind": "value",
+     "slot": 128
+    },
+    "Mod 6 Dest": {
+     "kind": "value",
+     "slot": 129
+    },
+    "Mod 6 Dest Amount": {
+     "kind": "value",
+     "slot": 130
+    },
+    "Mod 6 Scale Amount": {
+     "kind": "value",
+     "slot": 131
+    },
+    "Mod 6 Source": {
+     "kind": "value",
+     "slot": 132
+    },
+    "Mod 7 Dest Amount": {
+     "kind": "value",
+     "slot": 133
+    },
+    "Mod 7 Scale Amount": {
+     "kind": "value",
+     "slot": 134
+    },
+    "Mod 8 Dest 2 Amount": {
+     "kind": "value",
+     "slot": 135
+    },
+    "Mod 8 Dest Amount": {
+     "kind": "value",
+     "slot": 136
+    },
+    "Mod 8 Scale Amount": {
+     "kind": "value",
+     "slot": 137
+    },
+    "Mod 9 Dest 2 Amount": {
+     "kind": "value",
+     "slot": 138
+    },
+    "Mod 9 Dest Amount": {
+     "kind": "value",
+     "slot": 139
+    },
+    "Mod 9 Scale Amount": {
+     "kind": "value",
+     "slot": 140
+    },
+    "Mod Env Attack": {
+     "kind": "value",
+     "slot": 141
+    },
+    "Mod Env Decay": {
+     "kind": "value",
+     "slot": 142
+    },
+    "Mod Env Delay": {
+     "kind": "value",
+     "slot": 143
+    },
+    "Mod Env Gate Trig On": {
+     "kind": "button",
+     "slot": 49
+    },
+    "Mod Env Loop": {
+     "kind": "value",
+     "slot": 144
+    },
+    "Mod Env Release": {
+     "kind": "value",
+     "slot": 145
+    },
+    "Mod Env Tempo Sync": {
+     "kind": "value",
+     "slot": 146
+    },
+    "Mod Wheel": {
+     "kind": "value",
+     "slot": 147
+    },
+    "Mute": {
+     "kind": "button",
+     "slot": 50
+    },
+    "Note On Indicator": {
+     "kind": "button",
+     "slot": 51
+    },
+    "Note Trigger MIDI": {
+     "kind": "button",
+     "slot": 52
+    },
+    "Note Trigger Step Seq": {
+     "kind": "button",
+     "slot": 53
+    },
+    "Osc 1 AM From Osc 2": {
+     "kind": "value",
+     "slot": 148
+    },
+    "Osc 1 And 2 Balance": {
+     "kind": "value",
+     "slot": 149
+    },
+    "Osc 1 And 2 Level": {
+     "kind": "value",
+     "slot": 150
+    },
+    "Osc 1 Kbd": {
+     "kind": "value",
+     "slot": 151
+    },
+    "Osc 1 Mod": {
+     "kind": "value",
+     "slot": 152
+    },
+    "Osc 1 Oct": {
+     "kind": "value",
+     "slot": 153
+    },
+    "Osc 1 Param B": {
+     "kind": "value",
+     "slot": 154
+    },
+    "Osc 1 Param C": {
+     "kind": "value",
+     "slot": 155
+    },
+    "Osc 1 Semi": {
+     "kind": "value",
+     "slot": 156
+    },
+    "Osc 1 To Filter 1 Enable": {
+     "kind": "value",
+     "slot": 157
+    },
+    "Osc 1 To Filter 2 Enable": {
+     "kind": "value",
+     "slot": 158
+    },
+    "Osc 1 Tune": {
+     "kind": "value",
+     "slot": 159
+    },
+    "Osc 1 Type": {
+     "kind": "value",
+     "slot": 160
+    },
+    "Osc 2 Kbd": {
+     "kind": "value",
+     "slot": 161
+    },
+    "Osc 2 Mod": {
+     "kind": "value",
+     "slot": 162
+    },
+    "Osc 2 Oct": {
+     "kind": "value",
+     "slot": 163
+    },
+    "Osc 2 Param B": {
+     "kind": "value",
+     "slot": 164
+    },
+    "Osc 2 Param C": {
+     "kind": "value",
+     "slot": 165
+    },
+    "Osc 2 Semi": {
+     "kind": "value",
+     "slot": 166
+    },
+    "Osc 2 Sync BW": {
+     "kind": "value",
+     "slot": 167
+    },
+    "Osc 2 Sync To Osc 1": {
+     "kind": "value",
+     "slot": 168
+    },
+    "Osc 2 To Filter 1 Enable": {
+     "kind": "value",
+     "slot": 169
+    },
+    "Osc 2 To Filter 2 Enable": {
+     "kind": "value",
+     "slot": 170
+    },
+    "Osc 2 Tune": {
+     "kind": "value",
+     "slot": 171
+    },
+    "Osc 2 Type": {
+     "kind": "value",
+     "slot": 172
+    },
+    "Osc 3 Kbd": {
+     "kind": "value",
+     "slot": 173
+    },
+    "Osc 3 Level": {
+     "kind": "value",
+     "slot": 174
+    },
+    "Osc 3 Mod": {
+     "kind": "value",
+     "slot": 175
+    },
+    "Osc 3 Oct": {
+     "kind": "value",
+     "slot": 176
+    },
+    "Osc 3 Param B": {
+     "kind": "value",
+     "slot": 177
+    },
+    "Osc 3 Param C": {
+     "kind": "value",
+     "slot": 178
+    },
+    "Osc 3 Semi": {
+     "kind": "value",
+     "slot": 179
+    },
+    "Osc 3 Sync BW": {
+     "kind": "value",
+     "slot": 180
+    },
+    "Osc 3 Sync To Osc 1": {
+     "kind": "value",
+     "slot": 181
+    },
+    "Osc 3 To Filter 1 Enable": {
+     "kind": "value",
+     "slot": 182
+    },
+    "Osc 3 To Filter 2 Enable": {
+     "kind": "value",
+     "slot": 183
+    },
+    "Osc 3 Tune": {
+     "kind": "value",
+     "slot": 184
+    },
+    "Osc 3 Type": {
+     "kind": "value",
+     "slot": 185
+    },
+    "Patch Name": {
+     "kind": "text",
+     "slot": 8
+    },
+    "Pattern Reset All": {
+     "kind": "button",
+     "slot": 54
+    },
+    "Pattern Step Curve 1 1": {
+     "kind": "value",
+     "slot": 186
+    },
+    "Pattern Step Curve 1 10": {
+     "kind": "value",
+     "slot": 187
+    },
+    "Pattern Step Curve 1 11": {
+     "kind": "value",
+     "slot": 188
+    },
+    "Pattern Step Curve 1 12": {
+     "kind": "value",
+     "slot": 189
+    },
+    "Pattern Step Curve 1 13": {
+     "kind": "value",
+     "slot": 190
+    },
+    "Pattern Step Curve 1 14": {
+     "kind": "value",
+     "slot": 191
+    },
+    "Pattern Step Curve 1 15": {
+     "kind": "value",
+     "slot": 192
+    },
+    "Pattern Step Curve 1 16": {
+     "kind": "value",
+     "slot": 193
+    },
+    "Pattern Step Curve 1 2": {
+     "kind": "value",
+     "slot": 194
+    },
+    "Pattern Step Curve 1 3": {
+     "kind": "value",
+     "slot": 195
+    },
+    "Pattern Step Curve 1 4": {
+     "kind": "value",
+     "slot": 196
+    },
+    "Pattern Step Curve 1 5": {
+     "kind": "value",
+     "slot": 197
+    },
+    "Pattern Step Curve 1 6": {
+     "kind": "value",
+     "slot": 198
+    },
+    "Pattern Step Curve 1 7": {
+     "kind": "value",
+     "slot": 199
+    },
+    "Pattern Step Curve 1 8": {
+     "kind": "value",
+     "slot": 200
+    },
+    "Pattern Step Curve 1 9": {
+     "kind": "value",
+     "slot": 201
+    },
+    "Pattern Step Curve 2 1": {
+     "kind": "value",
+     "slot": 202
+    },
+    "Pattern Step Curve 2 10": {
+     "kind": "value",
+     "slot": 203
+    },
+    "Pattern Step Curve 2 11": {
+     "kind": "value",
+     "slot": 204
+    },
+    "Pattern Step Curve 2 12": {
+     "kind": "value",
+     "slot": 205
+    },
+    "Pattern Step Curve 2 13": {
+     "kind": "value",
+     "slot": 206
+    },
+    "Pattern Step Curve 2 14": {
+     "kind": "value",
+     "slot": 207
+    },
+    "Pattern Step Curve 2 15": {
+     "kind": "value",
+     "slot": 208
+    },
+    "Pattern Step Curve 2 16": {
+     "kind": "value",
+     "slot": 209
+    },
+    "Pattern Step Curve 2 2": {
+     "kind": "value",
+     "slot": 210
+    },
+    "Pattern Step Curve 2 3": {
+     "kind": "value",
+     "slot": 211
+    },
+    "Pattern Step Curve 2 4": {
+     "kind": "value",
+     "slot": 212
+    },
+    "Pattern Step Curve 2 5": {
+     "kind": "value",
+     "slot": 213
+    },
+    "Pattern Step Curve 2 6": {
+     "kind": "value",
+     "slot": 214
+    },
+    "Pattern Step Curve 2 7": {
+     "kind": "value",
+     "slot": 215
+    },
+    "Pattern Step Curve 2 8": {
+     "kind": "value",
+     "slot": 216
+    },
+    "Pattern Step Curve 2 9": {
+     "kind": "value",
+     "slot": 217
+    },
+    "Pattern Step Duration 1": {
+     "kind": "value",
+     "slot": 218
+    },
+    "Pattern Step Duration 10": {
+     "kind": "value",
+     "slot": 219
+    },
+    "Pattern Step Duration 11": {
+     "kind": "value",
+     "slot": 220
+    },
+    "Pattern Step Duration 12": {
+     "kind": "value",
+     "slot": 221
+    },
+    "Pattern Step Duration 13": {
+     "kind": "value",
+     "slot": 222
+    },
+    "Pattern Step Duration 14": {
+     "kind": "value",
+     "slot": 223
+    },
+    "Pattern Step Duration 15": {
+     "kind": "value",
+     "slot": 224
+    },
+    "Pattern Step Duration 16": {
+     "kind": "value",
+     "slot": 225
+    },
+    "Pattern Step Duration 2": {
+     "kind": "value",
+     "slot": 226
+    },
+    "Pattern Step Duration 3": {
+     "kind": "value",
+     "slot": 227
+    },
+    "Pattern Step Duration 4": {
+     "kind": "value",
+     "slot": 228
+    },
+    "Pattern Step Duration 5": {
+     "kind": "value",
+     "slot": 229
+    },
+    "Pattern Step Duration 6": {
+     "kind": "value",
+     "slot": 230
+    },
+    "Pattern Step Duration 7": {
+     "kind": "value",
+     "slot": 231
+    },
+    "Pattern Step Duration 8": {
+     "kind": "value",
+     "slot": 232
+    },
+    "Pattern Step Duration 9": {
+     "kind": "value",
+     "slot": 233
+    },
+    "Pattern Step Gate 1": {
+     "kind": "button",
+     "slot": 55
+    },
+    "Pattern Step Gate 10": {
+     "kind": "button",
+     "slot": 56
+    },
+    "Pattern Step Gate 11": {
+     "kind": "button",
+     "slot": 57
+    },
+    "Pattern Step Gate 12": {
+     "kind": "button",
+     "slot": 58
+    },
+    "Pattern Step Gate 13": {
+     "kind": "button",
+     "slot": 59
+    },
+    "Pattern Step Gate 14": {
+     "kind": "button",
+     "slot": 60
+    },
+    "Pattern Step Gate 15": {
+     "kind": "button",
+     "slot": 61
+    },
+    "Pattern Step Gate 16": {
+     "kind": "button",
+     "slot": 62
+    },
+    "Pattern Step Gate 2": {
+     "kind": "button",
+     "slot": 63
+    },
+    "Pattern Step Gate 3": {
+     "kind": "button",
+     "slot": 64
+    },
+    "Pattern Step Gate 4": {
+     "kind": "button",
+     "slot": 65
+    },
+    "Pattern Step Gate 5": {
+     "kind": "button",
+     "slot": 66
+    },
+    "Pattern Step Gate 6": {
+     "kind": "button",
+     "slot": 67
+    },
+    "Pattern Step Gate 7": {
+     "kind": "button",
+     "slot": 68
+    },
+    "Pattern Step Gate 8": {
+     "kind": "button",
+     "slot": 69
+    },
+    "Pattern Step Gate 9": {
+     "kind": "button",
+     "slot": 70
+    },
+    "Pattern Step Gate Length 1": {
+     "kind": "value",
+     "slot": 234
+    },
+    "Pattern Step Gate Length 10": {
+     "kind": "value",
+     "slot": 235
+    },
+    "Pattern Step Gate Length 11": {
+     "kind": "value",
+     "slot": 236
+    },
+    "Pattern Step Gate Length 12": {
+     "kind": "value",
+     "slot": 237
+    },
+    "Pattern Step Gate Length 13": {
+     "kind": "value",
+     "slot": 238
+    },
+    "Pattern Step Gate Length 14": {
+     "kind": "value",
+     "slot": 239
+    },
+    "Pattern Step Gate Length 15": {
+     "kind": "value",
+     "slot": 240
+    },
+    "Pattern Step Gate Length 16": {
+     "kind": "value",
+     "slot": 241
+    },
+    "Pattern Step Gate Length 2": {
+     "kind": "value",
+     "slot": 242
+    },
+    "Pattern Step Gate Length 3": {
+     "kind": "value",
+     "slot": 243
+    },
+    "Pattern Step Gate Length 4": {
+     "kind": "value",
+     "slot": 244
+    },
+    "Pattern Step Gate Length 5": {
+     "kind": "value",
+     "slot": 245
+    },
+    "Pattern Step Gate Length 6": {
+     "kind": "value",
+     "slot": 246
+    },
+    "Pattern Step Gate Length 7": {
+     "kind": "value",
+     "slot": 247
+    },
+    "Pattern Step Gate Length 8": {
+     "kind": "value",
+     "slot": 248
+    },
+    "Pattern Step Gate Length 9": {
+     "kind": "value",
+     "slot": 249
+    },
+    "Pattern Step Knob 1": {
+     "kind": "value",
+     "slot": 250
+    },
+    "Pattern Step Knob 10": {
+     "kind": "value",
+     "slot": 251
+    },
+    "Pattern Step Knob 11": {
+     "kind": "value",
+     "slot": 252
+    },
+    "Pattern Step Knob 12": {
+     "kind": "value",
+     "slot": 253
+    },
+    "Pattern Step Knob 13": {
+     "kind": "value",
+     "slot": 254
+    },
+    "Pattern Step Knob 14": {
+     "kind": "value",
+     "slot": 255
+    },
+    "Pattern Step Knob 15": {
+     "kind": "value",
+     "slot": 256
+    },
+    "Pattern Step Knob 16": {
+     "kind": "value",
+     "slot": 257
+    },
+    "Pattern Step Knob 2": {
+     "kind": "value",
+     "slot": 258
+    },
+    "Pattern Step Knob 3": {
+     "kind": "value",
+     "slot": 259
+    },
+    "Pattern Step Knob 4": {
+     "kind": "value",
+     "slot": 260
+    },
+    "Pattern Step Knob 5": {
+     "kind": "value",
+     "slot": 261
+    },
+    "Pattern Step Knob 6": {
+     "kind": "value",
+     "slot": 262
+    },
+    "Pattern Step Knob 7": {
+     "kind": "value",
+     "slot": 263
+    },
+    "Pattern Step Knob 8": {
+     "kind": "value",
+     "slot": 264
+    },
+    "Pattern Step Knob 9": {
+     "kind": "value",
+     "slot": 265
+    },
+    "Pattern Step LED 1": {
+     "kind": "button",
+     "slot": 71
+    },
+    "Pattern Step LED 10": {
+     "kind": "button",
+     "slot": 72
+    },
+    "Pattern Step LED 11": {
+     "kind": "button",
+     "slot": 73
+    },
+    "Pattern Step LED 12": {
+     "kind": "button",
+     "slot": 74
+    },
+    "Pattern Step LED 13": {
+     "kind": "button",
+     "slot": 75
+    },
+    "Pattern Step LED 14": {
+     "kind": "button",
+     "slot": 76
+    },
+    "Pattern Step LED 15": {
+     "kind": "button",
+     "slot": 77
+    },
+    "Pattern Step LED 16": {
+     "kind": "button",
+     "slot": 78
+    },
+    "Pattern Step LED 2": {
+     "kind": "button",
+     "slot": 79
+    },
+    "Pattern Step LED 3": {
+     "kind": "button",
+     "slot": 80
+    },
+    "Pattern Step LED 4": {
+     "kind": "button",
+     "slot": 81
+    },
+    "Pattern Step LED 5": {
+     "kind": "button",
+     "slot": 82
+    },
+    "Pattern Step LED 6": {
+     "kind": "button",
+     "slot": 83
+    },
+    "Pattern Step LED 7": {
+     "kind": "button",
+     "slot": 84
+    },
+    "Pattern Step LED 8": {
+     "kind": "button",
+     "slot": 85
+    },
+    "Pattern Step LED 9": {
+     "kind": "button",
+     "slot": 86
+    },
+    "Pattern Step Note 1": {
+     "kind": "value",
+     "slot": 266
+    },
+    "Pattern Step Note 10": {
+     "kind": "value",
+     "slot": 267
+    },
+    "Pattern Step Note 11": {
+     "kind": "value",
+     "slot": 268
+    },
+    "Pattern Step Note 12": {
+     "kind": "value",
+     "slot": 269
+    },
+    "Pattern Step Note 13": {
+     "kind": "value",
+     "slot": 270
+    },
+    "Pattern Step Note 14": {
+     "kind": "value",
+     "slot": 271
+    },
+    "Pattern Step Note 15": {
+     "kind": "value",
+     "slot": 272
+    },
+    "Pattern Step Note 16": {
+     "kind": "value",
+     "slot": 273
+    },
+    "Pattern Step Note 2": {
+     "kind": "value",
+     "slot": 274
+    },
+    "Pattern Step Note 3": {
+     "kind": "value",
+     "slot": 275
+    },
+    "Pattern Step Note 4": {
+     "kind": "value",
+     "slot": 276
+    },
+    "Pattern Step Note 5": {
+     "kind": "value",
+     "slot": 277
+    },
+    "Pattern Step Note 6": {
+     "kind": "value",
+     "slot": 278
+    },
+    "Pattern Step Note 7": {
+     "kind": "value",
+     "slot": 279
+    },
+    "Pattern Step Note 8": {
+     "kind": "value",
+     "slot": 280
+    },
+    "Pattern Step Note 9": {
+     "kind": "value",
+     "slot": 281
+    },
+    "Pattern Step Value": {
+     "kind": "value",
+     "slot": 282
+    },
+    "Pattern Step Vel 1": {
+     "kind": "value",
+     "slot": 283
+    },
+    "Pattern Step Vel 10": {
+     "kind": "value",
+     "slot": 284
+    },
+    "Pattern Step Vel 11": {
+     "kind": "value",
+     "slot": 285
+    },
+    "Pattern Step Vel 12": {
+     "kind": "value",
+     "slot": 286
+    },
+    "Pattern Step Vel 13": {
+     "kind": "value",
+     "slot": 287
+    },
+    "Pattern Step Vel 14": {
+     "kind": "value",
+     "slot": 288
+    },
+    "Pattern Step Vel 15": {
+     "kind": "value",
+     "slot": 289
+    },
+    "Pattern Step Vel 16": {
+     "kind": "value",
+     "slot": 290
+    },
+    "Pattern Step Vel 2": {
+     "kind": "value",
+     "slot": 291
+    },
+    "Pattern Step Vel 3": {
+     "kind": "value",
+     "slot": 292
+    },
+    "Pattern Step Vel 4": {
+     "kind": "value",
+     "slot": 293
+    },
+    "Pattern Step Vel 5": {
+     "kind": "value",
+     "slot": 294
+    },
+    "Pattern Step Vel 6": {
+     "kind": "value",
+     "slot": 295
+    },
+    "Pattern Step Vel 7": {
+     "kind": "value",
+     "slot": 296
+    },
+    "Pattern Step Vel 8": {
+     "kind": "value",
+     "slot": 297
+    },
+    "Pattern Step Vel 9": {
+     "kind": "value",
+     "slot": 298
+    },
+    "Pitch Bend": {
+     "kind": "value",
+     "slot": 299
+    },
+    "Pitch Bend Range": {
+     "kind": "value",
+     "slot": 300
+    },
+    "Polyphony": {
+     "kind": "value",
+     "slot": 301
+    },
+    "Portamento": {
+     "kind": "value",
+     "slot": 302
+    },
+    "Portamento Mode": {
+     "kind": "value",
+     "slot": 303
+    },
+    "Release Polyphony": {
+     "kind": "value",
+     "slot": 304
+    },
+    "Rotary 1": {
+     "kind": "value",
+     "slot": 305
+    },
+    "Rotary 2": {
+     "kind": "value",
+     "slot": 306
+    },
+    "Select Next Patch": {
+     "kind": "value",
+     "slot": 307
+    },
+    "Select Patch Delta": {
+     "kind": "delta",
+     "slot": 17
+    },
+    "Select Previous Patch": {
+     "kind": "value",
+     "slot": 308
+    },
+    "Shaper Drive": {
+     "kind": "value",
+     "slot": 309
+    },
+    "Shaper On": {
+     "kind": "value",
+     "slot": 310
+    },
+    "Shaper Output Dest": {
+     "kind": "value",
+     "slot": 311
+    },
+    "Shaper Type": {
+     "kind": "value",
+     "slot": 312
+    },
+    "Step Sequencer Direction": {
+     "kind": "value",
+     "slot": 313
+    },
+    "Step Sequencer Edit Mode": {
+     "kind": "value",
+     "slot": 314
+    },
+    "Step Sequencer Octave Range": {
+     "kind": "value",
+     "slot": 315
+    },
+    "Step Sequencer Rate": {
+     "kind": "value",
+     "slot": 316
+    },
+    "Step Sequencer Run": {
+     "kind": "button",
+     "slot": 87
+    },
+    "Step Sequencer Run Mode": {
+     "kind": "value",
+     "slot": 317
+    },
+    "Step Sequencer Step Count": {
+     "kind": "value",
+     "slot": 318
+    },
+    "Step Sequencer Step Index": {
+     "kind": "value",
+     "slot": 319
+    },
+    "Step Sequencer Synced": {
+     "kind": "value",
+     "slot": 320
+    }
+   }
+  },
   "UN-16 Unison": {
    "surface": "main",
    "items": {
@@ -12509,7 +13922,7 @@
      "kind": "value",
      "slot": 24
     },
-    "MakeUp": {
+    "Makeup": {
      "kind": "value",
      "slot": 25
     },
@@ -12811,7 +14224,7 @@
   "com.blamsoft.Viking": {
    "surface": "main",
    "items": {
-    "cutoff": {
+    "Cutoff": {
      "kind": "value",
      "slot": 23
     },
@@ -13316,9 +14729,9 @@
      "kind": "value",
      "slot": 49
     },
-    "select": {
-     "kind": "value",
-     "slot": 50
+    "Select": {
+     "kind": "button",
+     "slot": 45
     },
     "Select Patch Delta": {
      "kind": "delta",
@@ -13326,35 +14739,35 @@
     },
     "Toggle 1": {
      "kind": "value",
-     "slot": 51
+     "slot": 50
     },
     "Toggle 2": {
      "kind": "value",
-     "slot": 52
+     "slot": 51
     },
     "Toggle 3": {
      "kind": "value",
-     "slot": 53
+     "slot": 52
     },
     "Toggle 4": {
      "kind": "value",
-     "slot": 54
+     "slot": 53
     },
     "Toggle 5": {
      "kind": "value",
-     "slot": 55
+     "slot": 54
     },
     "Toggle 6": {
      "kind": "value",
-     "slot": 56
+     "slot": 55
     },
     "Toggle 7": {
      "kind": "value",
-     "slot": 57
+     "slot": 56
     },
     "Toggle 8": {
      "kind": "value",
-     "slot": 58
+     "slot": 57
     }
    }
   },
@@ -13852,7 +15265,7 @@
      "kind": "button",
      "slot": 42
     },
-    "Arpeggio": {
+    "ARPEGGIO": {
      "kind": "button",
      "slot": 43
     },
@@ -13956,7 +15369,7 @@
      "kind": "button",
      "slot": 52
     },
-    "Volume": {
+    "VOLUME": {
      "kind": "value",
      "slot": 40
     }
@@ -15798,7 +17211,7 @@
      "kind": "value",
      "slot": 38
     },
-    "Comb Pitch To Freq": {
+    "Comb Pitch to Freq": {
      "kind": "value",
      "slot": 39
     },
@@ -16778,7 +18191,7 @@
      "kind": "value",
      "slot": 41
     },
-    "EQ On": {
+    "Eq On": {
      "kind": "button",
      "slot": 40
     },
@@ -17752,7 +19165,7 @@
      "kind": "value",
      "slot": 48
     },
-    "EQ On": {
+    "Eq On": {
      "kind": "button",
      "slot": 40
     },
@@ -17808,7 +19221,7 @@
      "kind": "value",
      "slot": 58
     },
-    "Filter KBD": {
+    "Filter Kbd": {
      "kind": "value",
      "slot": 59
     },
@@ -18100,7 +19513,7 @@
      "kind": "value",
      "slot": 116
     },
-    "Pitch KBD": {
+    "Pitch Kbd": {
      "kind": "value",
      "slot": 117
     },
@@ -23131,7 +24544,7 @@
      "kind": "value",
      "slot": 24
     },
-    "LFO1 ENV Level": {
+    "LFO1 Env Level": {
      "kind": "value",
      "slot": 25
     },
@@ -23175,7 +24588,7 @@
      "kind": "value",
      "slot": 35
     },
-    "LFO2 ENV Level": {
+    "LFO2 Env Level": {
      "kind": "value",
      "slot": 36
     },
@@ -24211,6 +25624,187 @@
     }
    }
   },
+  "se.propellerheads.RV9": {
+   "surface": "main",
+   "items": {
+    "Decay": {
+     "kind": "value",
+     "slot": 23
+    },
+    "Decay Ducking Amount": {
+     "kind": "value",
+     "slot": 24
+    },
+    "Device Name": {
+     "kind": "text",
+     "slot": 7
+    },
+    "Dry-Wet": {
+     "kind": "value",
+     "slot": 25
+    },
+    "Ducking On": {
+     "kind": "value",
+     "slot": 26
+    },
+    "EQ On": {
+     "kind": "value",
+     "slot": 27
+    },
+    "Early Level": {
+     "kind": "value",
+     "slot": 28
+    },
+    "Echo Sync": {
+     "kind": "button",
+     "slot": 37
+    },
+    "Echo Time": {
+     "kind": "value",
+     "slot": 29
+    },
+    "Enabled": {
+     "kind": "value",
+     "slot": 30
+    },
+    "Freeze": {
+     "kind": "value",
+     "slot": 31
+    },
+    "Grain Length": {
+     "kind": "value",
+     "slot": 32
+    },
+    "Grain Pitch Mod": {
+     "kind": "value",
+     "slot": 33
+    },
+    "Grain Rate": {
+     "kind": "value",
+     "slot": 34
+    },
+    "Grain Reverse": {
+     "kind": "value",
+     "slot": 35
+    },
+    "HF Damp": {
+     "kind": "value",
+     "slot": 36
+    },
+    "Kill": {
+     "kind": "value",
+     "slot": 37
+    },
+    "LF Damp": {
+     "kind": "value",
+     "slot": 38
+    },
+    "Level Ducking Amount": {
+     "kind": "value",
+     "slot": 39
+    },
+    "Modulation": {
+     "kind": "value",
+     "slot": 40
+    },
+    "Patch Name": {
+     "kind": "text",
+     "slot": 8
+    },
+    "Plate Type": {
+     "kind": "button",
+     "slot": 38
+    },
+    "Predelay On": {
+     "kind": "value",
+     "slot": 41
+    },
+    "Predelay Sync": {
+     "kind": "button",
+     "slot": 39
+    },
+    "Predelay Sync Time": {
+     "kind": "value",
+     "slot": 42
+    },
+    "Predelay Time": {
+     "kind": "value",
+     "slot": 43
+    },
+    "Recover Time": {
+     "kind": "value",
+     "slot": 44
+    },
+    "Reverb Type": {
+     "kind": "value",
+     "slot": 45
+    },
+    "Select Next Patch": {
+     "kind": "button",
+     "slot": 40
+    },
+    "Select Previous Patch": {
+     "kind": "button",
+     "slot": 41
+    },
+    "Shimmer Amount": {
+     "kind": "value",
+     "slot": 46
+    },
+    "Shimmer Interval": {
+     "kind": "value",
+     "slot": 47
+    },
+    "Shimmer On": {
+     "kind": "value",
+     "slot": 48
+    },
+    "Size": {
+     "kind": "value",
+     "slot": 49
+    },
+    "Spectral EQ Amount": {
+     "kind": "delta",
+     "slot": 17
+    },
+    "Spectral EQ On": {
+     "kind": "button",
+     "slot": 42
+    },
+    "Spectral EQ Preset": {
+     "kind": "delta",
+     "slot": 18
+    },
+    "Spectral EQ Shift": {
+     "kind": "delta",
+     "slot": 19
+    },
+    "Spectral Size": {
+     "kind": "button",
+     "slot": 43
+    },
+    "Spring Type": {
+     "kind": "button",
+     "slot": 44
+    },
+    "Tonal Resonance Amount": {
+     "kind": "delta",
+     "slot": 20
+    },
+    "Tonal Resonance On": {
+     "kind": "button",
+     "slot": 45
+    },
+    "Tonal Resonance Preset": {
+     "kind": "button",
+     "slot": 46
+    },
+    "Width": {
+     "kind": "delta",
+     "slot": 21
+    }
+   }
+  },
   "se.propellerheads.RadicalKeys": {
    "surface": "main",
    "items": {
@@ -24310,11 +25904,11 @@
      "kind": "value",
      "slot": 45
     },
-    "Mic1": {
+    "mic1": {
      "kind": "value",
      "slot": 46
     },
-    "Mic2": {
+    "mic2": {
      "kind": "value",
      "slot": 47
     },
@@ -27610,7 +29204,7 @@
      "kind": "value",
      "slot": 26
     },
-    "GL_Delay_FB": {
+    "GL_Delay_Fb": {
      "kind": "value",
      "slot": 27
     },
@@ -27726,7 +29320,7 @@
      "kind": "value",
      "slot": 53
     },
-    "LA_Filter_Release": {
+    "LA_Filter_release": {
      "kind": "value",
      "slot": 54
     },
@@ -28255,7 +29849,7 @@
      "kind": "value",
      "slot": 26
     },
-    "GL_Delay_FB": {
+    "GL_Delay_Fb": {
      "kind": "value",
      "slot": 27
     },
@@ -28371,7 +29965,7 @@
      "kind": "value",
      "slot": 53
     },
-    "LA_Filter_Release": {
+    "LA_Filter_release": {
      "kind": "value",
      "slot": 54
     },

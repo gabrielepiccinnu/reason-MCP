@@ -35,13 +35,13 @@ Map	D5		Left Loop Bar
 Map	D6		Left Loop Beat
 Map	B8		Loop On/Off
 Map	V7		Minute Position
-Map	B9		Move Loop One bar Left
-Map	B10		Move Loop One bar Right
+Map	B9		Move Loop One Bar Left
+Map	B10		Move Loop One Bar Right
 Map	B11		New Alternative Take
 Map	B12		New Overdub
 Map	B13		Play
 Map	B14		Precount On/Off
-Map	V8		Punched-In
+Map	V8		Punched-in
 Map	T1		Reason App
 Map	T2		Reason Version
 Map	B15		Record
@@ -860,7 +860,7 @@ Map	V23		Bass
 Map	T7		Device Name
 Map	V24		Drive
 Map	V25		Enabled
-Map	V26		middle
+Map	V26		Middle
 Map	T8		Patch Name
 Map	V27		Presence
 Map	V28		Select Next Amp Model
@@ -1709,7 +1709,7 @@ Scope	Propellerheads	ReBirth Input Machine
 //	Control Surface Item	Key	Remotable Item	Scale	Mode
 
 Map	T6		"ReBirth Input Machine"
-Map	B37		active
+Map	B37		Active
 Map	T7		Device Name
 Map	V23		Peak Channel 1
 Map	V24		Peak Channel 10
@@ -2504,7 +2504,7 @@ Map	V28		Drive Type
 Map	V29		Dry/Wet Balance
 Map	V30		Ducking
 Map	V31		Enabled
-Map	V32		ENVELOPE
+Map	V32		Envelope
 Map	V33		Feedback
 Map	V34		Filter Frequency
 Map	V35		Filter On
@@ -2526,6 +2526,363 @@ Map	V47		Select Previous Patch
 Map	V48		Sync
 Map	V49		Trig
 Map	V50		Wobble
+
+Scope	Propellerheads	Thor Polysonic Synthesizer
+//	Control Surface Item	Key	Remotable Item	Scale	Mode
+
+Map	T6		"Thor Polysonic Synthesizer"
+Map	V23		Amp Env Attack
+Map	V24		Amp Env Decay
+Map	B37		Amp Env Gate Trig On
+Map	V25		Amp Env Release
+Map	V26		Amp Env Sustain
+Map	V27		Amplifier Gain
+Map	V28		Amplifier Pan
+Map	V29		Amplifier Velocity
+Map	V30		Button 1
+Map	B38		Button 1 MIDI Key On
+Map	V31		Button 2
+Map	B39		Button 2 MIDI Key On
+Map	V32		Chorus Amt
+Map	V33		Chorus Delay
+Map	V34		Chorus Dry Wet
+Map	V35		Chorus Feedback
+Map	V36		Chorus On
+Map	V37		Chorus Rate
+Map	V38		Delay Amt
+Map	V39		Delay Dry Wet
+Map	V40		Delay Feedback
+Map	V41		Delay On
+Map	V42		Delay Rate
+Map	V43		Delay Sync
+Map	V44		Delay Time
+Map	T7		Device Name
+Map	V45		Filter 1 Drive
+Map	V46		Filter 1 Env Amount
+Map	B40		Filter 1 Env Invert
+Map	V47		Filter 1 Freq
+Map	V48		Filter 1 Kbd
+Map	V49		Filter 1 Param X
+Map	V50		Filter 1 Param Y
+Map	V51		Filter 1 Res
+Map	B41		Filter 1 Self Osc
+Map	V52		Filter 1 Type
+Map	V53		Filter 1 Velocity
+Map	V54		Filter 2 Drive
+Map	V55		Filter 2 Env Amount
+Map	B42		Filter 2 Env Invert
+Map	V56		Filter 2 Freq
+Map	V57		Filter 2 Kbd
+Map	V58		Filter 2 Param X
+Map	V59		Filter 2 Param Y
+Map	V60		Filter 2 Res
+Map	B43		Filter 2 Self Osc
+Map	V61		Filter 2 Type
+Map	V62		Filter 2 Velocity
+Map	V63		Filter 3 Drive
+Map	V64		Filter 3 Freq
+Map	V65		Filter 3 Global Env Amount
+Map	B44		Filter 3 Global Env Invert
+Map	V66		Filter 3 Kbd
+Map	V67		Filter 3 Param X
+Map	V68		Filter 3 Param Y
+Map	V69		Filter 3 Res
+Map	B45		Filter 3 Self Osc
+Map	V70		Filter 3 Type
+Map	V71		Filter 3 Velocity
+Map	V72		Filter Env Attack
+Map	V73		Filter Env Decay
+Map	V74		Filter Env Gate Trig On
+Map	V75		Filter Env Release
+Map	V76		Filter Env Sustain
+Map	B46		Filter2ToAmplifier Enable
+Map	V77		Global Env Attack
+Map	V78		Global Env Decay
+Map	V79		Global Env Delay
+Map	V80		Global Env Gate Trig On
+Map	V81		Global Env Hold
+Map	V82		Global Env Loop
+Map	V83		Global Env Release
+Map	V84		Global Env Sustain
+Map	B47		Global Env Tempo Sync
+Map	V85		Key Mode
+Map	V86		LFO 1 Delay
+Map	V87		LFO 1 KbdFollow
+Map	V88		LFO 1 Key Sync
+Map	V89		LFO 1 Rate
+Map	V90		LFO 1 Tempo Sync
+Map	V91		LFO 1 Waveform
+Map	V92		LFO 2 Delay
+Map	V93		LFO 2 Key Sync
+Map	V94		LFO 2 Rate
+Map	B48		LFO 2 Tempo Sync
+Map	V95		LFO 2 Waveform
+Map	V96		Master Level
+Map	V97		Mod 1 Dest
+Map	V98		Mod 1 Dest Amount
+Map	V99		Mod 1 Scale Amount
+Map	V100		Mod 1 Source
+Map	V101		Mod 10 Dest 2 Amount
+Map	V102		Mod 10 Dest Amount
+Map	V103		Mod 10 Scale Amount
+Map	V104		Mod 11 Dest 2 Amount
+Map	V105		Mod 11 Dest Amount
+Map	V106		Mod 11 Scale Amount
+Map	V107		Mod 12 Dest Amount
+Map	V108		Mod 12 Scale 2 Amount
+Map	V109		Mod 12 Scale Amount
+Map	V110		Mod 13 Dest Amount
+Map	V111		Mod 13 Scale 2 Amount
+Map	V112		Mod 13 Scale Amount
+Map	V113		Mod 2 Dest
+Map	V114		Mod 2 Dest Amount
+Map	V115		Mod 2 Scale Amount
+Map	V116		Mod 2 Source
+Map	V117		Mod 3 Dest
+Map	V118		Mod 3 Dest Amount
+Map	V119		Mod 3 Scale Amount
+Map	V120		Mod 3 Source
+Map	V121		Mod 4 Dest
+Map	V122		Mod 4 Dest Amount
+Map	V123		Mod 4 Scale Amount
+Map	V124		Mod 4 Source
+Map	V125		Mod 5 Dest
+Map	V126		Mod 5 Dest Amount
+Map	V127		Mod 5 Scale Amount
+Map	V128		Mod 5 Source
+Map	V129		Mod 6 Dest
+Map	V130		Mod 6 Dest Amount
+Map	V131		Mod 6 Scale Amount
+Map	V132		Mod 6 Source
+Map	V133		Mod 7 Dest Amount
+Map	V134		Mod 7 Scale Amount
+Map	V135		Mod 8 Dest 2 Amount
+Map	V136		Mod 8 Dest Amount
+Map	V137		Mod 8 Scale Amount
+Map	V138		Mod 9 Dest 2 Amount
+Map	V139		Mod 9 Dest Amount
+Map	V140		Mod 9 Scale Amount
+Map	V141		Mod Env Attack
+Map	V142		Mod Env Decay
+Map	V143		Mod Env Delay
+Map	B49		Mod Env Gate Trig On
+Map	V144		Mod Env Loop
+Map	V145		Mod Env Release
+Map	V146		Mod Env Tempo Sync
+Map	V147		Mod Wheel
+Map	B50		Mute
+Map	B51		Note On Indicator
+Map	B52		Note Trigger MIDI
+Map	B53		Note Trigger Step Seq
+Map	V148		Osc 1 AM From Osc 2
+Map	V149		Osc 1 And 2 Balance
+Map	V150		Osc 1 And 2 Level
+Map	V151		Osc 1 Kbd
+Map	V152		Osc 1 Mod
+Map	V153		Osc 1 Oct
+Map	V154		Osc 1 Param B
+Map	V155		Osc 1 Param C
+Map	V156		Osc 1 Semi
+Map	V157		Osc 1 To Filter 1 Enable
+Map	V158		Osc 1 To Filter 2 Enable
+Map	V159		Osc 1 Tune
+Map	V160		Osc 1 Type
+Map	V161		Osc 2 Kbd
+Map	V162		Osc 2 Mod
+Map	V163		Osc 2 Oct
+Map	V164		Osc 2 Param B
+Map	V165		Osc 2 Param C
+Map	V166		Osc 2 Semi
+Map	V167		Osc 2 Sync BW
+Map	V168		Osc 2 Sync To Osc 1
+Map	V169		Osc 2 To Filter 1 Enable
+Map	V170		Osc 2 To Filter 2 Enable
+Map	V171		Osc 2 Tune
+Map	V172		Osc 2 Type
+Map	V173		Osc 3 Kbd
+Map	V174		Osc 3 Level
+Map	V175		Osc 3 Mod
+Map	V176		Osc 3 Oct
+Map	V177		Osc 3 Param B
+Map	V178		Osc 3 Param C
+Map	V179		Osc 3 Semi
+Map	V180		Osc 3 Sync BW
+Map	V181		Osc 3 Sync To Osc 1
+Map	V182		Osc 3 To Filter 1 Enable
+Map	V183		Osc 3 To Filter 2 Enable
+Map	V184		Osc 3 Tune
+Map	V185		Osc 3 Type
+Map	T8		Patch Name
+Map	B54		Pattern Reset All
+Map	V186		Pattern Step Curve 1 1
+Map	V187		Pattern Step Curve 1 10
+Map	V188		Pattern Step Curve 1 11
+Map	V189		Pattern Step Curve 1 12
+Map	V190		Pattern Step Curve 1 13
+Map	V191		Pattern Step Curve 1 14
+Map	V192		Pattern Step Curve 1 15
+Map	V193		Pattern Step Curve 1 16
+Map	V194		Pattern Step Curve 1 2
+Map	V195		Pattern Step Curve 1 3
+Map	V196		Pattern Step Curve 1 4
+Map	V197		Pattern Step Curve 1 5
+Map	V198		Pattern Step Curve 1 6
+Map	V199		Pattern Step Curve 1 7
+Map	V200		Pattern Step Curve 1 8
+Map	V201		Pattern Step Curve 1 9
+Map	V202		Pattern Step Curve 2 1
+Map	V203		Pattern Step Curve 2 10
+Map	V204		Pattern Step Curve 2 11
+Map	V205		Pattern Step Curve 2 12
+Map	V206		Pattern Step Curve 2 13
+Map	V207		Pattern Step Curve 2 14
+Map	V208		Pattern Step Curve 2 15
+Map	V209		Pattern Step Curve 2 16
+Map	V210		Pattern Step Curve 2 2
+Map	V211		Pattern Step Curve 2 3
+Map	V212		Pattern Step Curve 2 4
+Map	V213		Pattern Step Curve 2 5
+Map	V214		Pattern Step Curve 2 6
+Map	V215		Pattern Step Curve 2 7
+Map	V216		Pattern Step Curve 2 8
+Map	V217		Pattern Step Curve 2 9
+Map	V218		Pattern Step Duration 1
+Map	V219		Pattern Step Duration 10
+Map	V220		Pattern Step Duration 11
+Map	V221		Pattern Step Duration 12
+Map	V222		Pattern Step Duration 13
+Map	V223		Pattern Step Duration 14
+Map	V224		Pattern Step Duration 15
+Map	V225		Pattern Step Duration 16
+Map	V226		Pattern Step Duration 2
+Map	V227		Pattern Step Duration 3
+Map	V228		Pattern Step Duration 4
+Map	V229		Pattern Step Duration 5
+Map	V230		Pattern Step Duration 6
+Map	V231		Pattern Step Duration 7
+Map	V232		Pattern Step Duration 8
+Map	V233		Pattern Step Duration 9
+Map	B55		Pattern Step Gate 1
+Map	B56		Pattern Step Gate 10
+Map	B57		Pattern Step Gate 11
+Map	B58		Pattern Step Gate 12
+Map	B59		Pattern Step Gate 13
+Map	B60		Pattern Step Gate 14
+Map	B61		Pattern Step Gate 15
+Map	B62		Pattern Step Gate 16
+Map	B63		Pattern Step Gate 2
+Map	B64		Pattern Step Gate 3
+Map	B65		Pattern Step Gate 4
+Map	B66		Pattern Step Gate 5
+Map	B67		Pattern Step Gate 6
+Map	B68		Pattern Step Gate 7
+Map	B69		Pattern Step Gate 8
+Map	B70		Pattern Step Gate 9
+Map	V234		Pattern Step Gate Length 1
+Map	V235		Pattern Step Gate Length 10
+Map	V236		Pattern Step Gate Length 11
+Map	V237		Pattern Step Gate Length 12
+Map	V238		Pattern Step Gate Length 13
+Map	V239		Pattern Step Gate Length 14
+Map	V240		Pattern Step Gate Length 15
+Map	V241		Pattern Step Gate Length 16
+Map	V242		Pattern Step Gate Length 2
+Map	V243		Pattern Step Gate Length 3
+Map	V244		Pattern Step Gate Length 4
+Map	V245		Pattern Step Gate Length 5
+Map	V246		Pattern Step Gate Length 6
+Map	V247		Pattern Step Gate Length 7
+Map	V248		Pattern Step Gate Length 8
+Map	V249		Pattern Step Gate Length 9
+Map	V250		Pattern Step Knob 1
+Map	V251		Pattern Step Knob 10
+Map	V252		Pattern Step Knob 11
+Map	V253		Pattern Step Knob 12
+Map	V254		Pattern Step Knob 13
+Map	V255		Pattern Step Knob 14
+Map	V256		Pattern Step Knob 15
+Map	V257		Pattern Step Knob 16
+Map	V258		Pattern Step Knob 2
+Map	V259		Pattern Step Knob 3
+Map	V260		Pattern Step Knob 4
+Map	V261		Pattern Step Knob 5
+Map	V262		Pattern Step Knob 6
+Map	V263		Pattern Step Knob 7
+Map	V264		Pattern Step Knob 8
+Map	V265		Pattern Step Knob 9
+Map	B71		Pattern Step LED 1
+Map	B72		Pattern Step LED 10
+Map	B73		Pattern Step LED 11
+Map	B74		Pattern Step LED 12
+Map	B75		Pattern Step LED 13
+Map	B76		Pattern Step LED 14
+Map	B77		Pattern Step LED 15
+Map	B78		Pattern Step LED 16
+Map	B79		Pattern Step LED 2
+Map	B80		Pattern Step LED 3
+Map	B81		Pattern Step LED 4
+Map	B82		Pattern Step LED 5
+Map	B83		Pattern Step LED 6
+Map	B84		Pattern Step LED 7
+Map	B85		Pattern Step LED 8
+Map	B86		Pattern Step LED 9
+Map	V266		Pattern Step Note 1
+Map	V267		Pattern Step Note 10
+Map	V268		Pattern Step Note 11
+Map	V269		Pattern Step Note 12
+Map	V270		Pattern Step Note 13
+Map	V271		Pattern Step Note 14
+Map	V272		Pattern Step Note 15
+Map	V273		Pattern Step Note 16
+Map	V274		Pattern Step Note 2
+Map	V275		Pattern Step Note 3
+Map	V276		Pattern Step Note 4
+Map	V277		Pattern Step Note 5
+Map	V278		Pattern Step Note 6
+Map	V279		Pattern Step Note 7
+Map	V280		Pattern Step Note 8
+Map	V281		Pattern Step Note 9
+Map	V282		Pattern Step Value
+Map	V283		Pattern Step Vel 1
+Map	V284		Pattern Step Vel 10
+Map	V285		Pattern Step Vel 11
+Map	V286		Pattern Step Vel 12
+Map	V287		Pattern Step Vel 13
+Map	V288		Pattern Step Vel 14
+Map	V289		Pattern Step Vel 15
+Map	V290		Pattern Step Vel 16
+Map	V291		Pattern Step Vel 2
+Map	V292		Pattern Step Vel 3
+Map	V293		Pattern Step Vel 4
+Map	V294		Pattern Step Vel 5
+Map	V295		Pattern Step Vel 6
+Map	V296		Pattern Step Vel 7
+Map	V297		Pattern Step Vel 8
+Map	V298		Pattern Step Vel 9
+Map	V299		Pitch Bend
+Map	V300		Pitch Bend Range
+Map	V301		Polyphony
+Map	V302		Portamento
+Map	V303		Portamento Mode
+Map	V304		Release Polyphony
+Map	V305		Rotary 1
+Map	V306		Rotary 2
+Map	V307		Select Next Patch
+Map	D17		Select Patch Delta
+Map	V308		Select Previous Patch
+Map	V309		Shaper Drive
+Map	V310		Shaper On
+Map	V311		Shaper Output Dest
+Map	V312		Shaper Type
+Map	V313		Step Sequencer Direction
+Map	V314		Step Sequencer Edit Mode
+Map	V315		Step Sequencer Octave Range
+Map	V316		Step Sequencer Rate
+Map	B87		Step Sequencer Run
+Map	V317		Step Sequencer Run Mode
+Map	V318		Step Sequencer Step Count
+Map	V319		Step Sequencer Step Index
+Map	V320		Step Sequencer Synced
 
 Scope	Propellerheads	UN-16 Unison
 //	Control Surface Item	Key	Remotable Item	Scale	Mode
@@ -2558,7 +2915,7 @@ Scope	Audio Damage, Inc.	com.audiodamage.roughrider
 Map	T6		"com.audiodamage.roughrider"
 Map	V23		Attack
 Map	V24		Enabled
-Map	V25		MakeUp
+Map	V25		Makeup
 Map	V26		Mix
 Map	V27		Ratio
 Map	V28		Release
@@ -2656,7 +3013,7 @@ Scope	Blamsoft, Inc.	com.blamsoft.Viking
 //	Control Surface Item	Key	Remotable Item	Scale	Mode
 
 Map	T6		"com.blamsoft.Viking"
-Map	V23		cutoff
+Map	V23		Cutoff
 Map	V24		Filter Attack
 Map	V25		Filter Decay
 Map	V26		Filter Release
@@ -2801,16 +3158,16 @@ Map	B42		Momentary 6
 Map	B43		Momentary 7
 Map	B44		Momentary 8
 Map	V49		Scale A2
-Map	V50		select
+Map	B45		Select
 Map	D17		Select Patch Delta
-Map	V51		Toggle 1
-Map	V52		Toggle 2
-Map	V53		Toggle 3
-Map	V54		Toggle 4
-Map	V55		Toggle 5
-Map	V56		Toggle 6
-Map	V57		Toggle 7
-Map	V58		Toggle 8
+Map	V50		Toggle 1
+Map	V51		Toggle 2
+Map	V52		Toggle 3
+Map	V53		Toggle 4
+Map	V54		Toggle 5
+Map	V55		Toggle 6
+Map	V56		Toggle 7
+Map	V57		Toggle 8
 
 Scope	Peff	com.peff.Buffre
 //	Control Surface Item	Key	Remotable Item	Scale	Mode
@@ -2950,7 +3307,7 @@ Map	B40		ARP MODE
 Map	B41		ARP RANGE
 Map	V23		ARP SPEED
 Map	B42		ARP TEMPO SYNC
-Map	B43		Arpeggio
+Map	B43		ARPEGGIO
 Map	V24		EG ATTACK
 Map	V25		EG DECAY
 Map	V26		EG RELEASE
@@ -2976,7 +3333,7 @@ Map	V38		VCO PWM ADJUST
 Map	V39		VCO PWM SPEED
 Map	B51		VCO SUB OSC
 Map	B52		VCO WAVE FORM
-Map	V40		Volume
+Map	V40		VOLUME
 
 Scope	Propellerhead Software	se.propellerheads.AcousticGuitarist
 //	Control Surface Item	Key	Remotable Item	Scale	Mode
@@ -3474,7 +3831,7 @@ Map	V35		Comb Gain
 Map	V36		Comb Peak
 Map	V37		Comb Pitch
 Map	V38		Comb Pitch Amt
-Map	V39		Comb Pitch To Freq
+Map	V39		Comb Pitch to Freq
 Map	V40		Decay
 Map	T7		Device Name
 Map	V41		Filter Drive
@@ -3734,7 +4091,7 @@ Map	V39		Dist On
 Map	B39		Dist Type
 Map	V40		EQ Freq
 Map	V41		EQ Gain
-Map	B40		EQ On
+Map	B40		Eq On
 Map	V42		EQ Q
 Map	B41		Effect On
 Map	V43		Env 1 Rate
@@ -3985,7 +4342,7 @@ Map	V46		Dist Tone
 Map	B39		Dist Type
 Map	V47		EQ Freq
 Map	V48		EQ Gain
-Map	B40		EQ On
+Map	B40		Eq On
 Map	V49		EQ Q
 Map	B41		Effect On
 Map	B42		Effect Select
@@ -3999,7 +4356,7 @@ Map	B43		Env Select
 Map	V56		FFT Size
 Map	V57		Filter Env2
 Map	V58		Filter Freq
-Map	V59		Filter KBD
+Map	V59		Filter Kbd
 Map	V60		Filter Reso
 Map	V61		Filter Type
 Map	V62		Filter Vel
@@ -4072,7 +4429,7 @@ Map	T8		Patch Name
 Map	V114		Phaser On
 Map	V115		Pitch Bend
 Map	V116		Pitch Jitter
-Map	V117		Pitch KBD
+Map	V117		Pitch Kbd
 Map	B58		Play Pos
 Map	V118		Portamento
 Map	B59		Portamento Mode
@@ -5386,7 +5743,7 @@ Map	T6		"se.propellerheads.Pulsar"
 Map	V23		Attack
 Map	T7		Device Name
 Map	V24		Keyboard Track
-Map	V25		LFO1 ENV Level
+Map	V25		LFO1 Env Level
 Map	V26		LFO1 Env Rate
 Map	V27		LFO1 Env Sync
 Map	V28		LFO1 Lag
@@ -5397,7 +5754,7 @@ Map	V32		LFO1 Rate Synced
 Map	V33		LFO1 Shuffle
 Map	V34		LFO1 Tempo Sync
 Map	V35		LFO1 Waveform
-Map	V36		LFO2 ENV Level
+Map	V36		LFO2 Env Level
 Map	V37		LFO2 Enabled
 Map	V38		LFO2 Env Rate
 Map	V39		LFO2 Lag
@@ -5664,6 +6021,55 @@ Map	V182		tm_pitch
 Map	V183		tm_rvb_send
 Map	B80		tm_trans_on
 
+Scope	Propellerhead Software	se.propellerheads.RV9
+//	Control Surface Item	Key	Remotable Item	Scale	Mode
+
+Map	T6		"se.propellerheads.RV9"
+Map	V23		Decay
+Map	V24		Decay Ducking Amount
+Map	T7		Device Name
+Map	V25		Dry-Wet
+Map	V26		Ducking On
+Map	V27		EQ On
+Map	V28		Early Level
+Map	B37		Echo Sync
+Map	V29		Echo Time
+Map	V30		Enabled
+Map	V31		Freeze
+Map	V32		Grain Length
+Map	V33		Grain Pitch Mod
+Map	V34		Grain Rate
+Map	V35		Grain Reverse
+Map	V36		HF Damp
+Map	V37		Kill
+Map	V38		LF Damp
+Map	V39		Level Ducking Amount
+Map	V40		Modulation
+Map	T8		Patch Name
+Map	B38		Plate Type
+Map	V41		Predelay On
+Map	B39		Predelay Sync
+Map	V42		Predelay Sync Time
+Map	V43		Predelay Time
+Map	V44		Recover Time
+Map	V45		Reverb Type
+Map	B40		Select Next Patch
+Map	B41		Select Previous Patch
+Map	V46		Shimmer Amount
+Map	V47		Shimmer Interval
+Map	V48		Shimmer On
+Map	V49		Size
+Map	D17		Spectral EQ Amount
+Map	B42		Spectral EQ On
+Map	D18		Spectral EQ Preset
+Map	D19		Spectral EQ Shift
+Map	B43		Spectral Size
+Map	B44		Spring Type
+Map	D20		Tonal Resonance Amount
+Map	B45		Tonal Resonance On
+Map	B46		Tonal Resonance Preset
+Map	D21		Width
+
 Scope	Propellerhead Software	se.propellerheads.RadicalKeys
 //	Control Surface Item	Key	Remotable Item	Scale	Mode
 
@@ -5692,8 +6098,8 @@ Map	V42		Instrument Blend
 Map	V43		Key Down Level
 Map	V44		Key Up Level
 Map	V45		Master Volume
-Map	V46		Mic1
-Map	V47		Mic2
+Map	V46		mic1
+Map	V47		mic2
 Map	V48		Overdrive Drive
 Map	V49		Overdrive OnOff
 Map	V50		Overdrive Presence
@@ -6562,7 +6968,7 @@ Map	V24		Compressor
 Map	T7		Device Name
 Map	V25		GL_Delay
 Map	V26		GL_Delay_Beats
-Map	V27		GL_Delay_FB
+Map	V27		GL_Delay_Fb
 Map	B37		GL_Delay_Mode
 Map	V28		GL_Delay_Sync
 Map	V29		GL_Delay_TimeSec
@@ -6591,7 +6997,7 @@ Map	V50		LA_Filter_Decay
 Map	V51		LA_Filter_Env
 Map	V52		LA_Filter_LFO1
 Map	V53		LA_Filter_LFO2
-Map	V54		LA_Filter_Release
+Map	V54		LA_Filter_release
 Map	V55		LA_Filter_Reso
 Map	V56		LA_Filter_Sustain
 Map	V57		LA_Filter_Type
@@ -6727,7 +7133,7 @@ Map	V24		Compressor
 Map	T7		Device Name
 Map	V25		GL_Delay
 Map	V26		GL_Delay_Beats
-Map	V27		GL_Delay_FB
+Map	V27		GL_Delay_Fb
 Map	B37		GL_Delay_Mode
 Map	V28		GL_Delay_Sync
 Map	V29		GL_Delay_TimeSec
@@ -6756,7 +7162,7 @@ Map	V50		LA_Filter_Decay
 Map	V51		LA_Filter_Env
 Map	V52		LA_Filter_LFO1
 Map	V53		LA_Filter_LFO2
-Map	V54		LA_Filter_Release
+Map	V54		LA_Filter_release
 Map	V55		LA_Filter_Reso
 Map	V56		LA_Filter_Sustain
 Map	V57		LA_Filter_Type

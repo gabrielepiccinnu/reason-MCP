@@ -1,7 +1,7 @@
-"""MCP server that controls Propellerhead/Reason Studios Reason 13 through Remote.
+"""MCP server that controls Reason Studios Reason 13/14 through Remote.
 
 Reason sees this server as two control surfaces ("Claude MCP" and "Claude MCP Mixer")
-connected through loopMIDI ports. Everything goes through the official Remote API, so it is
+connected through virtual MIDI ports (loopMIDI or the macOS IAC Driver). Everything goes through the official Remote API, so it is
 stable across Reason updates and needs no patching of Reason itself.
 """
 
@@ -20,7 +20,7 @@ from .link import SurfaceLink
 mcp = FastMCP(
     "reason",
     instructions=(
-        "Controls Reason 13 via its Remote control-surface API. The 'main' surface follows the "
+        "Controls Reason 13/14 via its Remote control-surface API. The 'main' surface follows the "
         "selected track/device (transport + that device's parameters); the 'mixer' surface is locked "
         "to the Master Section (main mixer). Call reason_status first. list_controls shows the "
         "parameters available right now; names are Reason remotable item names."

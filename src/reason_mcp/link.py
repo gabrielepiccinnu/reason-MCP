@@ -10,8 +10,12 @@ from . import protocol as P
 
 
 def find_port(names, wanted):
-    """loopMIDI ports show up as '<name> <n>' on Windows; match case-insensitively by prefix."""
-    pattern = re.compile(re.escape(wanted) + r"( \d+)?$", re.I)
+    """Find a port by name, case-insensitively.
+
+    Windows appends a number ('<name> <n>'); macOS prepends the localized IAC device name
+    ('IAC Driver <name>', 'Driver IAC <name>').
+    """
+    pattern = re.compile(r"(.* )?" + re.escape(wanted) + r"( \d+)?$", re.I)
     return next((n for n in names if pattern.match(n)), None)
 
 
@@ -38,7 +42,8 @@ class SurfaceLink:
         if out_port is None or in_port is None:
             raise ConnectionError(
                 f"[{self.label}] MIDI ports not found (want out '{self.out_name}', in '{self.in_name}'). "
-                f"Outputs: {outs}. Inputs: {ins}. Create them in loopMIDI."
+                f"Outputs: {outs}. Inputs: {ins}. Create them in "
+                "loopMIDI (Windows) or in the IAC Driver of Audio MIDI Setup (macOS)."
             )
         self.out = mido.open_output(out_port)
         self.inp = mido.open_input(in_port, callback=self._on_message)

@@ -1,6 +1,10 @@
 # reason-mcp
 
-Control **Reason 13** (Reason Studios) from Claude or any other MCP client.
+Control **Reason 13/14** (Reason Studios) from Claude or any other MCP client.
+
+> This is a fork of [igBerroteran/reason-MCP](https://github.com/igBerroteran/reason-MCP) that ports it to macOS and
+> Reason 14, and adds the missing Thor mapping. Status: the simulated tests pass; the macOS / Reason 14 setup has not
+> been confirmed in a live session yet.
 
 reason-mcp has two parts that talk to each other. One is an MCP server written in Python. The other is a custom
 **Remote** control-surface codec that runs inside Reason. Remote is the official API that hardware controllers
@@ -9,9 +13,9 @@ reason-mcp has two parts that talk to each other. One is an MCP server written i
 ```
 Claude ──MCP (stdio)──> reason_mcp (Python)
                            │ SysEx  F0 7D 43 4D …          ▲ item state: remotable name,
-                           ▼ (loopMIDI virtual ports)      │ value, text shown by Reason
-                    Reason 13 ── Lua codec "Claude MCP" ───┘
-                                 + remote maps (141 device scopes)
+                           ▼ (virtual MIDI ports)          │ value, text shown by Reason
+                    Reason ───── Lua codec "Claude MCP" ───┘
+                                 + remote maps (143 scopes)
 ```
 
 The codec reports what is mapped right now: the parameter name, its value and the text Reason shows. So the agent
@@ -43,18 +47,19 @@ experimental UI-automation helper in `scripts/` (see below).
 
 ## Requirements
 
-* Windows 10/11 with Reason 13 (Reason 12 probably works; untested)
+* macOS with Reason 14, or Windows 10/11 with Reason 13 (Reason 12 probably works; untested)
 * Python ≥ 3.10
-* [loopMIDI](https://www.tobias-erichsen.de/software/loopmidi.html) for virtual MIDI ports (`winget install TobiasErichsen.loopMIDI`)
+* Virtual MIDI ports: the built-in IAC Driver on macOS, [loopMIDI](https://www.tobias-erichsen.de/software/loopmidi.html) on Windows (`winget install TobiasErichsen.loopMIDI`)
 * An MCP client (Claude Code, Claude Desktop, …)
-
-macOS should work with IAC Driver ports instead of loopMIDI; the install script knows the macOS Remote folder, but this is untested.
 
 ## Setup
 
 ### 1. Virtual MIDI ports
 
-In loopMIDI create four ports with exactly these names (loopMIDI does not allow `>` in names):
+* **macOS:** open *Audio MIDI Setup → Window → Show MIDI Studio*, double-click *IAC Driver*, tick *Device is online*.
+* **Windows:** open loopMIDI (it does not allow `>` in names).
+
+Create four ports with exactly these names. The device prefix macOS adds (`IAC Driver …`, `Driver IAC …`) is handled.
 
 ```
 Claude to Reason
@@ -68,10 +73,10 @@ You can use other names; see *Configuration*.
 ### 2. Install the package and the Remote codec
 
 ```bash
-git clone https://github.com/igBerroteran/reason-MCP.git
+git clone https://github.com/gabrielepiccinnu/reason-MCP.git
 cd reason-MCP
 pip install -e .
-python tools/install_remote.py      # copies codec + maps to %APPDATA%\Propellerhead Software\Remote
+python tools/install_remote.py      # copies codec + maps to Reason's user Remote folder
 ```
 
 Restart Reason afterwards. Reason only reads codecs at start-up.
@@ -97,6 +102,8 @@ Claude Code:
 claude mcp add reason --scope user -- python -m reason_mcp
 ```
 
+If you installed into a virtual environment, use the full path of its `python`.
+
 Claude Desktop (`claude_desktop_config.json`):
 
 ```json
@@ -121,12 +128,13 @@ installation:
 
 ```bash
 python tools/extract_strings.py "C:/Program Files/Propellerhead/Reason 13/Reason.exe" strings.txt   # optional
-python tools/generate.py --strings strings.txt
+# macOS: python tools/extract_strings.py "/Applications/Reason 14.app/Contents/MacOS/Reason" strings.txt
+python tools/generate.py --strings strings.txt      # uses the newest installed Reason; override with --reason
 python tools/install_remote.py
 ```
 
-The optional strings file is a list of strings extracted from `Reason.exe`. With it, the generator fixes the
-spelling and casing of item names. It also adds Document items that no bundled map uses, such as `Document Name`
+The optional strings file is a list of strings extracted from the Reason binary. Item names use the
+spelling Reason's own maps use most; the strings only break ties. With the file, the generator also adds Document items that no bundled map uses, such as `Document Name`
 and `Send All Notes Off`. Neither the strings file nor any Reason file is part of this repository.
 
 ## Tests
