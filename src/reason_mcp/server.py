@@ -15,10 +15,11 @@ from importlib import resources
 import mido
 from mcp.server.fastmcp import FastMCP
 
-from . import macos
+from . import audio, edits, macos
 from . import protocol as P
 from .clock import TICKS_PER_BEAT, SongClock, watch
 from .link import SurfaceLink
+from .songfile import read_song
 
 mcp = FastMCP(
     "reason",
@@ -788,7 +789,86 @@ def record_notes(track: str, notes: list[dict] | None = None, automation: list[d
 def create_device(name: str) -> dict:
     """macOS: create a device from Reason's Create menu, e.g. 'Kong', 'Thor', 'Europa', 'RV7000'.
     Instruments get their own track, which becomes the selected one. Brings Reason to the front."""
-    return {"created": macos.create_device(name)}
+    return {"created": macos.create_device(name), "last_action": macos.last_action()}
+
+
+@mcp.tool()
+def track_for_selected_device() -> dict:
+    """Give the device selected in the rack (e.g. an effect just made with create_device) its own track.
+
+    Afterwards select_track finds it by name and the main surface controls its parameters.
+    """
+    chosen = macos.menu("Edit", "Create Track for")
+    return {"menu": chosen, "last_action": macos.last_action()}
+
+
+@mcp.tool()
+def menu_command(path: list[str]) -> dict:
+    """Choose a command from Reason's menus (macOS), e.g. ["Edit", "Quantize"]; the start of a name is enough.
+
+    What is available depends on the selection. 'last_action' is what Undo would undo now.
+    """
+    return {"menu": macos.menu(*path), "last_action": macos.last_action()}
+
+
+@mcp.tool()
+def export_audio(path: str, whole_song: bool = False) -> dict:
+    """Export the loop (or the whole song) to a new .aif file with Reason's current export settings (macOS)."""
+    return {"file": macos.export_audio(path, loop=not whole_song)}
+
+
+@mcp.tool()
+def import_audio(path: str, bar: int = 1) -> dict:
+    """Import a WAV or AIFF file at a bar, on a new audio track named after the file (macOS)."""
+    locate(bar)
+    return {"track": macos.import_audio(path)}
+
+
+@mcp.tool()
+def song_info(path: str) -> dict:
+    """What a saved .reason file contains: tempo, loop, tracks with their clips (in beats), insert effects.
+
+    Use it instead of a screenshot to check a change; call save_song first.
+    """
+    return read_song(path)
+
+
+@mcp.tool()
+def delete_clips(song_path: str, track: str) -> dict:
+    """Delete all clips (notes, automation, audio) of one track, keeping the track (macOS).
+
+    SAVES the song before and after, to check the result; a wrong deletion is undone. song_path is the open song.
+    """
+    song = edits.delete_clips(song_path, track)
+    return {"tracks": {t["name"]: len(t["clips"]) for t in song["tracks"]}}
+
+
+@mcp.tool()
+def delete_track(song_path: str, track: str) -> dict:
+    """Delete one track with its device and mixer channel (macOS).
+
+    SAVES the song before and after, to check the result; a wrong deletion is undone. song_path is the open song.
+    """
+    song = edits.delete_track(song_path, track)
+    return {"tracks": {t["name"]: len(t["clips"]) for t in song["tracks"]}}
+
+
+@mcp.tool()
+def measure_audio(path: str, bpm: float | None = None, reference: str = "") -> dict:
+    """Measure an exported WAV/AIFF: peak, RMS, energy per band, clipping, and whether the loop seam clicks.
+
+    With a reference file, also the differences to it, raw and at equal RMS.
+    """
+    out = {"measure": audio.measure(path, bpm), "loop_seam": audio.loop_seam(path)}
+    if reference:
+        out["compared_to_reference"] = audio.compare(reference, path, bpm)
+    return out
+
+
+@mcp.tool()
+def check_grid(path: str, bpm: float, division: int = 4) -> dict:
+    """How far the hits in a sparse audio layer are from the beat grid, in ms. Not for full mixes."""
+    return audio.grid_error(path, bpm, division)
 
 
 @mcp.tool()

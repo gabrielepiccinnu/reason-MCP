@@ -7,7 +7,7 @@ name = "reason-mcp"
 version = "0.1.0"
 description = "MCP server that controls Reason 13/14 through the Remote control-surface API"
 requires-python = ">=3.10"
-dependencies = ["mcp>=1.2,<2", "mido>=1.3", "python-rtmidi>=1.5"]
+dependencies = ["mcp>=1.2,<2", "mido>=1.3", "python-rtmidi>=1.5", "numpy", "soundfile>=0.12"]
 
 [project.optional-dependencies]
 test = ["pytest", "lupa>=2.0"]

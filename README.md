@@ -38,7 +38,12 @@ can set "Filter Freq" to exactly 600 Hz or "Tempo" to 140 BPM.
 | `play_notes` | Play notes into the selected track |
 | `record_notes` | Record notes and/or parameter automation into a track, locked to Reason's own song position |
 | `check_clock` | Check that Reason really runs at the song tempo |
-| `create_device`, `save_song`, `export_midi` | macOS only, through Reason's menus (see below) |
+| `create_device`, `track_for_selected_device` | Add a device; give an insert effect its own track so its parameters can be controlled (macOS) |
+| `import_audio`, `export_audio`, `export_midi`, `save_song` | Files in and out (macOS) |
+| `delete_clips`, `delete_track` | Delete, then check the saved song and undo if anything else is gone (macOS) |
+| `menu_command` | Any other command in Reason's menus, by name (macOS) |
+| `song_info` | Tracks, clips, tempo, loop and insert effects read from a saved `.reason` file |
+| `measure_audio`, `check_grid` | Levels, energy per band, clipping, loop clicks and timing of exported audio |
 | `catalog` | Offline list of mappable parameters per device |
 
 ### Recording
@@ -54,10 +59,18 @@ computer's clock. In live tests, unquantized notes landed within about 0.01 beat
 
 ### What Remote cannot do
 
-Remote cannot create or delete devices, load patches by name, or edit clips. On macOS, `create_device`, `save_song`
-and `export_midi` use Reason's own menus and file dialogs instead. They need the *Accessibility* permission for the
-app that runs the MCP server, bring Reason to the front, and expect Reason's English menus. `export_midi` never
-overwrites a file. On Windows there is an experimental helper in `scripts/` (see below).
+Remote cannot create or delete devices, import or export files, or edit clips. On macOS these tools use Reason's own
+menus, file dialogs and keyboard commands instead, never screen coordinates. They need the *Accessibility* permission
+for the app that runs the MCP server, bring Reason to the front, and expect Reason's English menus. Do not type while
+one is running. On Windows there is an experimental helper in `scripts/` (see below).
+
+* **Checking without screenshots.** The menu tools return `last_action`, the command Undo would undo. `song_info` reads
+  the saved file. It was checked against Reason 14.2 songs only and refuses files with an unknown layout.
+* **Deleting saves the song.** `delete_clips` and `delete_track` save before and after, compare the two versions, and
+  undo and save again if more than the wanted part is missing. `delete_clips` refuses tracks with several clips of the
+  same kind.
+* **Exports** never overwrite a file.
+* Loading a patch by name and editing single notes are not supported.
 
 ## Requirements
 
