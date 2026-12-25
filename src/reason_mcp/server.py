@@ -5,6 +5,7 @@ connected through virtual MIDI ports (loopMIDI or the macOS IAC Driver). Everyth
 stable across Reason updates and needs no patching of Reason itself.
 """
 
+import math
 import json
 import os
 import re
@@ -14,7 +15,9 @@ from importlib import resources
 import mido
 from mcp.server.fastmcp import FastMCP
 
+from . import macos
 from . import protocol as P
+from .clock import TICKS_PER_BEAT, SongClock, watch
 from .link import SurfaceLink
 
 mcp = FastMCP(
@@ -244,6 +247,31 @@ def set_control(name: str, value: float | None = None, number: float | None = No
 
 
 @mcp.tool()
+def set_controls(controls: list[dict], surface: str = "main") -> dict:
+    """Set many controls in one call, e.g. to design a sound.
+
+    controls: [{"name": "Filter Freq", "number": 400}, {"name": "Amp Sustain", "value": 0}, {"name": "Chorus On", "on": false}]
+    'value' (0..1) and 'number' (displayed units) work as in set_control; 'on' switches a button or toggle.
+    A control that fails is listed under 'errors'; the others are still set.
+    """
+    link = _surface(surface)
+    done, errors = {}, {}
+    for c in controls:
+        name = c.get("name", "")
+        try:
+            if "on" in c:
+                item = _require(link, name)
+                if (item.value > 0) != bool(c["on"]):
+                    press_control(name, surface)
+                done[name] = "on" if link.get(item.key).value > 0 else "off"
+            else:
+                done[name] = set_control(name, c.get("value"), c.get("number"), surface)["text"]
+        except ValueError as e:
+            errors[name] = str(e)
+    return {"set": done, "errors": errors}
+
+
+@mcp.tool()
 def press_control(name: str, surface: str = "main") -> dict:
     """Press a button control (Play, Mute, Select Next Patch, ...). Value toggles are flipped."""
     link = _surface(surface)
@@ -393,7 +421,10 @@ def set_loop(left_bar: int, right_bar: int, enabled: bool | None = None) -> dict
 # --------------------------------------------------------------------------------------------
 
 
-TRACK_CHANGE_TIMEOUT = 1.5  # seconds; the codec sends the track name ahead of other reports
+# Seconds to wait for a track change; the end of the list always waits this long. Reason usually takes 0.1 s,
+# so the patient value is only used when a first quick search found nothing.
+TRACK_CHANGE_TIMEOUTS = (1.0, 5.0)
+_track_order = []  # names in list order as last seen; only a hint for the search direction
 
 
 def _track_item(link):
@@ -403,6 +434,20 @@ def _track_item(link):
     """
     delta = link.find("Target Track (Delta)")
     return delta if delta is not None and delta.text else _require(link, "Target Track Name")
+
+
+def _remember_track(before, after, step):
+    if before not in _track_order:
+        _track_order[:] = [before]
+    if after not in _track_order:
+        _track_order.insert(_track_order.index(before) + (step == "next"), after)
+
+
+def _search_directions(current, wanted):
+    match = next((i for i, t in enumerate(_track_order) if wanted in t.lower()), None)
+    if match is not None and current in _track_order and match > _track_order.index(current):
+        return "next", "prev"
+    return "prev", "next"
 
 
 @mcp.tool()
@@ -422,27 +467,32 @@ def select_track(direction: str = "", name: str = "", max_steps: int = 128) -> d
     track = _track_item(link)
     if wanted in track.text.lower():
         return {"track": track.text}
-    # Walk to the top, then down, checking every track on the way.
+    # Walk to one end of the list, then to the other, checking every track on the way.
     delta = link.find("Target Track (Delta)")
     seen = [track.text]
-    for step in ("prev", "next"):
-        for _ in range(max_steps):
-            before = link.get(track.key).text
-            if delta is not None and delta.kind == P.KIND_DELTA:
-                _nudge(link, delta, -1 if step == "prev" else 1)
-            else:
-                _press(link, _require(link, "Target Previous Track" if step == "prev" else "Target Next Track"))
-            # The codec echoes the old name first, so wait for a different one.
-            if not link.wait_for(lambda s: s.items[track.key].text != before, timeout=TRACK_CHANGE_TIMEOUT):
-                break  # end of the list
-            text = link.get(track.key).text
-            if text not in seen:
-                seen.append(text)
-            if wanted in text.lower():
-                time.sleep(0.1)
-                link.request_dump()
-                scope = link.get(SCOPE_SLOT_MAIN)
-                return {"track": text, "device_scope": _scope_name(scope.text) if scope else None}
+    for timeout in TRACK_CHANGE_TIMEOUTS:
+        for step in _search_directions(link.get(track.key).text, wanted):
+            for _ in range(max_steps):
+                before = link.get(track.key).text
+                if delta is not None and delta.kind == P.KIND_DELTA:
+                    _nudge(link, delta, -1 if step == "prev" else 1)
+                else:
+                    _press(link, _require(link, "Target Previous Track" if step == "prev" else "Target Next Track"))
+                # The codec echoes the old name first, so wait for a different one.
+                if not link.wait_for(lambda s: s.items[track.key].text != before, timeout=timeout):
+                    break  # end of the list
+                text = link.get(track.key).text
+                _remember_track(before, text, step)
+                if text not in seen:
+                    seen.append(text)
+                if wanted in text.lower():
+                    time.sleep(0.1)
+                    link.request_dump()
+                    text = link.get(track.key).text
+                    if wanted not in text.lower():
+                        continue  # a late report: Reason had already moved on
+                    scope = link.get(SCOPE_SLOT_MAIN)
+                    return {"track": text, "device_scope": _scope_name(scope.text) if scope else None}
     raise ValueError(f"no track matching '{name}'. Tracks seen: {seen}")
 
 
@@ -526,7 +576,15 @@ def play_notes(notes: list[dict], bpm: float = 120.0, channel: int = 1) -> dict:
     """
     link = MAIN
     link.connect()
-    beat = 60.0 / bpm
+    seconds = _perform(link, _note_events(notes, channel), bpm)
+    return {"played": len(notes), "seconds": round(seconds, 2)}
+
+
+MAX_BEATS = 64
+
+
+def _note_events(notes, channel=1):
+    """[(beat, order, message)]; note-offs sort before note-ons on the same beat."""
     events = []
     for n in notes:
         pitch = _note_number(n["note"])
@@ -534,20 +592,216 @@ def play_notes(notes: list[dict], bpm: float = 120.0, channel: int = 1) -> dict:
         vel = int(n.get("velocity", 100))
         events.append((start, 1, mido.Message("note_on", note=pitch, velocity=vel, channel=channel - 1)))
         events.append((start + length, 0, mido.Message("note_off", note=pitch, velocity=0, channel=channel - 1)))
-    events.sort(key=lambda e: (e[0], e[1]))
-    if events and events[-1][0] > 64:
-        raise ValueError("longer than 64 beats; split it up")
+    return events
+
+
+def _perform(link, events, bpm, until=0.0, clock=None, lead=0):
+    """Send timed events: mido messages, or (slot, raw) value inputs. Always releases the notes.
+
+    With a SongClock the timing follows the position Reason reports instead of the computer's clock;
+    event beat 0 is then `lead` beats after the position playback started from."""
+    events = sorted(events, key=lambda e: (e[0], e[1]))
+    if events and events[-1][0] > MAX_BEATS:
+        raise ValueError(f"longer than {MAX_BEATS} beats; split it up")
+    beat = 60.0 / bpm
+    position = link.find("Song Position") if clock else None
     t0 = time.monotonic()
+
+    def wait_until(at):
+        while True:
+            if position is not None:
+                watch(link, position.key, clock)
+            due = clock.time_of(lead + at) if clock else None
+            left = (due if due is not None else t0 + (lead + at) * beat) - time.monotonic()
+            if left <= 0:
+                return
+            time.sleep(min(left, 0.02) if clock else left)
+
     try:
         for at, _, msg in events:
-            delay = t0 + at * beat - time.monotonic()
-            if delay > 0:
-                time.sleep(delay)
-            link.send(msg)
+            wait_until(at)
+            if isinstance(msg, tuple):
+                link.send_input(P.KIND_VALUE, *msg)
+            else:
+                link.send(msg)
+        wait_until(until)
     finally:
-        for n in notes:
-            link.send(mido.Message("note_off", note=_note_number(n["note"]), velocity=0, channel=channel - 1))
-    return {"played": len(notes), "seconds": round(time.monotonic() - t0, 2)}
+        for note, channel in {(m.note, m.channel) for _, _, m in events if not isinstance(m, tuple)}:
+            link.send(mido.Message("note_off", note=note, velocity=0, channel=channel))
+    return time.monotonic() - t0
+
+
+CLOCK_TOLERANCE = 0.03  # the measurement itself is good to about 2 %
+BEATS_PER_BAR = 4
+RUN_UP_BARS = 4
+AFTER_WRAP = 0.05  # beats; anything sent earlier could land before the loop wraps, at its far end
+
+
+def _song_bpm(link):
+    whole = _number(_require(link, "Tempo BPM").text)
+    decimal = link.find("Tempo Decimal")
+    return whole + ((_number(decimal.text) or 0) / 1000 if decimal is not None else 0)
+
+
+def _measure_clock(link, bpm, beats=12):
+    """Play a few beats from the current position and time them. Leaves the transport stopped."""
+    clock = SongClock(60.0 / bpm)
+    position = link.find("Song Position")
+    if position is None:
+        return clock
+    press_control("Stop")
+    clock.origin = (_number(position.text) or 0) / TICKS_PER_BEAT
+    _press(link, _require(link, "Play"))
+    try:
+        end = time.monotonic() + beats * clock.nominal
+        while time.monotonic() < end:
+            watch(link, position.key, clock)
+            time.sleep(0.005)
+    finally:
+        press_control("Stop")
+    return clock
+
+
+def _run_up(start_bar, beats):
+    """(bar to start recording from, loop or None) so that Reason is already rolling at start_bar.
+
+    Reason stalls for a moment when recording starts: a note on the very first beat is late or lost.
+    Near the start of the song there is no room before start_bar, so the run-up happens at the end of a
+    loop that wraps around to it."""
+    if start_bar > RUN_UP_BARS:
+        return start_bar - RUN_UP_BARS, None
+    end_bar = start_bar + math.ceil(beats / BEATS_PER_BAR)
+    return end_bar, (start_bar, end_bar + RUN_UP_BARS)
+
+
+def _clock_report(clock, bpm):
+    out = {"song_bpm": bpm, "actual_bpm": round(bpm * clock.ratio, 1), "measured": clock.reliable}
+    if clock.reliable and abs(clock.ratio - 1) > CLOCK_TOLERANCE:
+        out["warning"] = (
+            f"Reason plays at {clock.ratio:.0%} of the song tempo. The audio device's sample rate probably does not "
+            "match Reason's (common with Bluetooth headphones): change the device or sample rate in Settings > Audio."
+        )
+    return out
+
+
+@mcp.tool()
+def check_clock() -> dict:
+    """Play a few beats and check that Reason really runs at the song tempo. Moves the song position."""
+    link = _surface("main")
+    bpm = _song_bpm(link)
+    return _clock_report(_measure_clock(link, bpm), bpm)
+
+
+def _automation_events(link, automation):
+    """One value per beat between the given points; Reason draws the line in between.
+
+    Denser streams make Reason fall behind while it records.
+    """
+    events, first = [], {}
+    for a in automation:
+        item = _require(link, a["control"])
+        if item.kind != P.KIND_VALUE:
+            raise ValueError(f"'{item.name}' is a {KIND_NAMES[item.kind]} item and cannot be automated here")
+        points = sorted((float(b), min(1.0, max(0.0, float(v)))) for b, v in a["points"])
+        if len(points) < 2:
+            raise ValueError(f"'{item.name}' needs at least two [beat, value] points")
+        first[item.name] = points[0][1]
+        for (b1, v1), (b2, v2) in zip(points, points[1:]):
+            steps = max(1, round(b2 - b1))
+            for i in range(steps):
+                f = i / steps
+                events.append((b1 + (b2 - b1) * f, 2, (item.slot, round((v1 + (v2 - v1) * f) * P.VALUE_MAX))))
+        events.append((points[-1][0], 2, (item.slot, round(points[-1][1] * P.VALUE_MAX))))
+    return events, first
+
+
+@mcp.tool()
+def record_notes(track: str, notes: list[dict] | None = None, automation: list[dict] | None = None,
+                 start_bar: int = 1, beats: float = 0, quantize: bool = True) -> dict:
+    """Record notes and/or parameter automation into a track, in real time, at the song tempo.
+
+    notes: as in play_notes, with 'start' in beats from start_bar.
+    automation: [{"control": "Filter Freq", "points": [[0, 0.2], [64, 0.6]]}], beats and normalized values.
+    beats: recording length; default is the end of the last event. At most 64 beats per call.
+    quantize: snap notes to Reason's current quantize grid while recording.
+    Adds to what the track already holds. Recording starts four bars early (or at the end of a temporary
+    loop when start_bar is below 5), so that the timing can lock to the position Reason reports.
+    Click, pre-count, loop and input quantize are restored afterwards. Assumes 4/4.
+    """
+    if not notes and not automation:
+        raise ValueError("give notes, automation or both")
+    link = _surface("main")
+    selected = select_track(name=track)
+    events = _note_events(notes or [])
+    moves, first = _automation_events(link, automation or [])
+    events += moves
+    end = max([float(beats), *(e[0] for e in events)])
+    if end > MAX_BEATS:
+        raise ValueError(f"longer than {MAX_BEATS} beats; split it up")
+    bpm = _song_bpm(link)
+
+    position = link.find("Song Position")
+    run_from, loop = _run_up(start_bar, end) if position is not None else (start_bar, None)
+    clock = SongClock(60.0 / bpm, origin=(run_from - 1) * BEATS_PER_BAR,
+                      loop_beats=(loop[1] - loop[0]) * BEATS_PER_BAR if loop else None)
+    before = {}
+    old_loop = None
+    for name, wanted in (("Precount On/Off", False), ("Click On/Off", False), ("Loop On/Off", loop is not None),
+                         ("Auto-quantize", quantize)):
+        item = link.find(name)
+        if item is not None and (item.value > 0) != wanted:
+            before[name] = item.value > 0
+            press_control(name)
+    try:
+        for name, value in first.items():
+            set_control(name, value=value)
+        press_control("Stop")
+        if loop:
+            events = [(max(at, AFTER_WRAP), order, msg) for at, order, msg in events]
+            old_loop = [round(_number(_require(link, f"{side} Loop Bar").text)) for side in ("Left", "Right")]
+            set_loop(*loop)
+        locate(run_from)
+        record = _require(link, "Record")
+        _press(link, record)
+        try:
+            _perform(link, events, bpm, until=end, clock=clock,
+                     lead=RUN_UP_BARS * BEATS_PER_BAR if position is not None else 0)
+        finally:
+            press_control("Stop")
+    finally:
+        if old_loop and old_loop[0] < old_loop[1]:
+            set_loop(*old_loop)
+        for name in before:
+            press_control(name)
+        if first:
+            press_control("Reset Automation Override")
+    return {"track": selected["track"], "notes": len(notes or []), "automated": list(first), "beats": end,
+            "clock": _clock_report(clock, bpm)}
+
+
+# --------------------------------------------------------------------------------------------
+# Reason's menus (macOS)
+# --------------------------------------------------------------------------------------------
+
+
+@mcp.tool()
+def create_device(name: str) -> dict:
+    """macOS: create a device from Reason's Create menu, e.g. 'Kong', 'Thor', 'Europa', 'RV7000'.
+    Instruments get their own track, which becomes the selected one. Brings Reason to the front."""
+    return {"created": macos.create_device(name)}
+
+
+@mcp.tool()
+def save_song() -> dict:
+    """macOS: save the open song to its existing file (File > Save). Brings Reason to the front."""
+    return {"result": macos.save_song()}
+
+
+@mcp.tool()
+def export_midi(path: str) -> dict:
+    """macOS: export the song's notes and automation to a new .mid file, e.g. to check a recording.
+    path: absolute; an existing file is never overwritten. Brings Reason to the front."""
+    return {"file": macos.export_midi(path)}
 
 
 NOTE_NAMES = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}

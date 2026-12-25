@@ -35,6 +35,7 @@ local urgent = {list={}, head=1, tail=0}
 local normal = {list={}, head=1, tail=0}
 local pong_pending = false
 local dump_pending = false
+local held = nil          -- built state message that did not fit into the previous call
 local MAX_NAME = 48
 local MAX_TEXT = 40
 local MAX_SENT = 8    -- state messages per remote_deliver_midi call
@@ -199,8 +200,14 @@ function remote_deliver_midi(max_bytes, port)
 	-- Reason aborts callbacks that run "too many instructions": bound the work per call.
 	-- Reason's Lua sandbox has no pcall; errors surface in the Control Surfaces dialog.
 	local sent, tries = 0, 0
+	if held ~= nil then
+		table.insert(events, held)
+		budget = budget - held.size
+		held = nil
+		sent = 1
+	end
 	while (urgent.head <= urgent.tail or normal.head <= normal.tail) and tries < MAX_TRIES and sent < MAX_SENT
-		and (sent == 0 or budget > MAX_NAME + MAX_TEXT + 16) do
+		and held == nil do
 		tries = tries + 1
 		local q = normal
 		if urgent.head <= urgent.tail then q = urgent end
@@ -214,9 +221,13 @@ function remote_deliver_midi(max_bytes, port)
 			ev = state_message(index)
 		end
 		if ev ~= nil then
-			budget = budget - (ev.size or 128)
-			table.insert(events, ev)
-			sent = sent + 1
+			if sent > 0 and ev.size > budget then
+				held = ev
+			else
+				budget = budget - ev.size
+				table.insert(events, ev)
+				sent = sent + 1
+			end
 		end
 	end
 	if urgent.head > urgent.tail then
@@ -224,7 +235,7 @@ function remote_deliver_midi(max_bytes, port)
 	end
 	if normal.head > normal.tail then
 		normal.head, normal.tail = 1, 0
-		if dump_pending and urgent.tail == 0 then
+		if dump_pending and urgent.tail == 0 and held == nil then
 			dump_pending = false
 			table.insert(events, remote.make_midi("F0 7D 43 4D 13 F7"))
 		end

@@ -113,7 +113,7 @@ class SurfaceLink:
             self.connect()
         self.out.send(msg)
 
-    def request_dump(self, timeout=20.0):
+    def request_dump(self, timeout=60.0):
         """Ask for every item state and wait until the codec says it sent them all."""
         with self._cond:
             self.items.clear()

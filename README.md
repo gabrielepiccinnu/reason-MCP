@@ -29,21 +29,35 @@ can set "Filter Freq" to exactly 600 Hz or "Tempo" to 140 BPM.
 | `reason_status` | Connection, selected track/device, tempo, position, play/loop/click |
 | `list_controls`, `get_control` | Parameters available **now** (the main surface follows the selected track's device) |
 | `set_control` | Set by normalized `value` 0..1, or by `number` as displayed (Hz, ms, dB, %, BPM), using a closed-loop search |
+| `set_controls` | Several parameters in one call; reports errors per control |
 | `press_control`, `nudge_control` | Buttons and delta (jog) controls |
 | `transport` | play, stop, record, loop, click, undo, redo, tap tempo, all notes off, … |
 | `set_tempo`, `locate`, `set_loop` | Exact tempo (incl. decimals), go to bar, loop locators |
 | `select_track`, `track` | Next/previous track or by name; mute/solo/monitor/next patch |
 | `mixer_overview`, `mixer_set`, `mixer_bank` | Main mixer (banks of 8 channels from the Remote Base Channel) |
 | `play_notes` | Play notes into the selected track |
+| `record_notes` | Record notes and/or parameter automation into a track, locked to Reason's own song position |
+| `check_clock` | Check that Reason really runs at the song tempo |
+| `create_device`, `save_song`, `export_midi` | macOS only, through Reason's menus (see below) |
 | `catalog` | Offline list of mappable parameters per device |
 
-Parameter changes made while Reason is recording (with automation recording enabled) are written as automation. Notes
-are recorded too, so the agent can record parts and filter sweeps into a song.
+### Recording
+
+`record_notes` starts four bars early and times every event by the song position Reason reports, not by the
+computer's clock. In live tests, unquantized notes landed within about 0.01 beat at 134 BPM. Things to know:
+
+* With `start_bar` below 5 there is no room for the run-up, so it happens at the end of a temporary loop that wraps
+  around to `start_bar`. Your loop is restored afterwards. An existing clip on the track may be extended with empty bars.
+* It adds to what the track holds, assumes 4/4, and records at most 64 beats per call.
+* If `clock` in the result carries a warning, Reason is not playing at the song tempo. We saw 125 instead of 134 BPM
+  with Bluetooth headphones. Check the audio device and sample rate in *Settings > Audio*.
 
 ### What Remote cannot do
 
-Remote cannot **create or delete devices**, load patches by name, or edit clips. For device creation there is an
-experimental UI-automation helper in `scripts/` (see below).
+Remote cannot create or delete devices, load patches by name, or edit clips. On macOS, `create_device`, `save_song`
+and `export_midi` use Reason's own menus and file dialogs instead. They need the *Accessibility* permission for the
+app that runs the MCP server, bring Reason to the front, and expect Reason's English menus. `export_midi` never
+overwrites a file. On Windows there is an experimental helper in `scripts/` (see below).
 
 ## Requirements
 
@@ -177,7 +191,8 @@ What we learned while building this:
 * The real range of a parameter is not exposed by Remote. `set_control(number=…)` searches against the displayed
   text and assumes it grows with the value.
 * Third-party Rack Extensions without a bundled map have no mapped parameters.
-* A full state dump of a large device takes ~20 s because of the 104-byte budget.
+* The 104-byte budget makes full state dumps slow: 2 to 8 s for a device, about 11 s for the mixer. Selecting a track
+  includes one.
 * Notes only reach the selected track when `Claude MCP` is the Master Keyboard (Reason allows one).
 
 ## Disclaimer

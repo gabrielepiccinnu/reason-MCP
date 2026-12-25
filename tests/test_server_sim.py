@@ -160,3 +160,41 @@ def test_select_track_by_name_uses_the_delta_item(reason):
     assert server.select_track(name="drums")["track"] == "DRUMS"
     assert server.select_track(name="rumble")["track"] == "RUMBLE"
     assert server.reason_status()["Target Track Name"] == "RUMBLE"
+
+
+def _add(reason, name, **rem):
+    s = server.CATALOG["scopes"]["Reason Document"]["items"][name]
+    index = reason.index[{"button": "B", "value": "V", "delta": "D", "text": "T"}[s["kind"]] + str(s["slot"])]
+    reason.rem[index] = {"name": name, **rem}
+    reason.sync([index])
+    return reason.rem[index]
+
+
+def test_set_controls_reports_errors_and_continues(reason):
+    out = server.set_controls([{"name": "Nope", "value": 1}, {"name": "Loop On/Off", "on": True},
+                               {"name": "Tempo BPM", "number": 134}])
+    assert out["set"] == {"Loop On/Off": "on", "Tempo BPM": "134"}
+    assert list(out["errors"]) == ["Nope"]
+
+
+def test_record_notes_restores_transport_settings(reason):
+    server.set_control("Tempo BPM", number=900)  # keep the test short
+    server.press_control("Loop On/Off")
+    record, stop = _add(reason, "Record"), _add(reason, "Stop")
+    click = _add(reason, "Click On/Off", v=1, min=0, max=1)
+    reset = _add(reason, "Reset Automation Override")
+    swept = _add(reason, "Click Level", v=100, min=0, max=100)
+    out = server.record_notes("bass", [{"note": 36, "start": i, "length": 0.5} for i in range(4)],
+                              [{"control": "Click Level", "points": [[0, 0], [4, 0.5]]}])
+    assert out["track"] == "Bass" and out["clock"]["song_bpm"] == 900 and out["beats"] == 4
+    assert record["presses"] == 1 and stop["presses"] >= 1
+    assert [m.type for m in reason.notes].count("note_on") == 4
+    assert swept["v"] == 50 and reset["presses"] == 1
+    assert click["v"] == 1 and server.get_control("Loop On/Off")["value"] > 0
+
+
+def test_automation_is_one_value_per_beat(reason):
+    _add(reason, "Click Level", v=0, min=0, max=100)
+    events, first = server._automation_events(server.MAIN, [{"control": "Click Level", "points": [[0, 0], [16, 1]]}])
+    assert len(events) == 17 and first == {"Click Level": 0.0}
+    assert events[-1][2][1] == server.P.VALUE_MAX

@@ -151,8 +151,8 @@ def test_track_name_overtakes_parameter_reports(lua):
     for n in names:
         g.state[item_index(lua, n)] = lua.table_from({"enabled": True, "name": n, "text": n})
     g.remote_set_state(lua.table_from({i + 1: item_index(lua, n) for i, n in enumerate(names)}))
-    assert P.parse(to_list(g.remote_deliver_midi(104, 1)[1])[1:-1]).key == "D15"
-    assert len(deliver_all(g)) == 100
+    keys = [P.parse(m[1:-1]).key for m in deliver_all(g, max_bytes=104)]
+    assert keys[0] == "D15" and sorted(keys) == sorted(names)
 
 
 def test_moved_control_overtakes_a_pending_dump_and_is_sent_once(lua):
@@ -173,3 +173,19 @@ def test_dump_ends_with_done_message(lua):
     g.remote_process_midi(event(lua, [0xF0, *P.dump_message(), 0xF7]))
     parsed = [P.parse(m[1:-1]) for m in deliver_all(g, max_bytes=104)]
     assert [type(p) for p in parsed] == [P.ItemState, P.DumpDone]
+
+
+def test_small_reports_share_one_call_without_exceeding_the_budget(lua):
+    g = lua.globals()
+    names = [f"V{n}" for n in range(1, 31)]
+    for n in names:
+        g.state[item_index(lua, n)] = lua.table_from({"enabled": True, "name": n * 5, "text": n})
+    g.remote_set_state(lua.table_from({i + 1: item_index(lua, n) for i, n in enumerate(names)}))
+    keys, calls = [], 0
+    while len(keys) < len(names):
+        events = g.remote_deliver_midi(104, 1)
+        out = [to_list(events[i]) for i in range(1, len(events) + 1)]
+        assert sum(map(len, out)) <= 104
+        keys += [P.parse(m[1:-1]).key for m in out]
+        calls += 1
+    assert keys == names and calls <= len(names) / 2
