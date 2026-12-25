@@ -13,6 +13,7 @@
 --   Reason -> Host
 --     F0 7D 43 4D 10 kind ih il en vh vl <name> 00 <text> 00 F7   item state (kind 3=T)
 --     F0 7D 43 4D 11 <NB NV ND NT as 14-bit pairs> F7               pong / hello
+--     F0 7D 43 4D 13 F7                    dump finished: every queued state was sent
 --     F0 7D 43 4D 12 <ascii> F7                                     debug info
 
 -- Slot counts per model (main follows devices, mixer is the Master Section).
@@ -27,11 +28,13 @@ local first = {}   -- kind -> item index of slot 1
 local kind_of = {} -- item index -> kind
 local slot_of = {} -- item index -> slot
 local dirty = {}
--- Deltas and texts (track name, device scope, positions) overtake the hundreds of
--- parameter reports that follow every track change.
+-- Deltas, texts (track name, device scope, positions) and items the host has moved overtake
+-- the hundreds of parameter reports that follow every track change or dump.
+local touched = {}    -- item index -> true once the host sent input for it
 local urgent = {list={}, head=1, tail=0}
 local normal = {list={}, head=1, tail=0}
 local pong_pending = false
+local dump_pending = false
 local MAX_NAME = 48
 local MAX_TEXT = 40
 local MAX_SENT = 8    -- state messages per remote_deliver_midi call
@@ -43,7 +46,7 @@ local function mark(index)
 	if kind ~= nil and not dirty[index] then
 		dirty[index] = true
 		local q = normal
-		if kind == KIND_D or kind == KIND_T then q = urgent end
+		if kind == KIND_D or kind == KIND_T or touched[index] then q = urgent end
 		q.tail = q.tail + 1
 		q.list[q.tail] = index
 	end
@@ -204,8 +207,12 @@ function remote_deliver_midi(max_bytes, port)
 		local index = q.list[q.head]
 		q.list[q.head] = nil
 		q.head = q.head + 1
-		dirty[index] = nil
-		local ev = state_message(index)
+		local ev = nil
+		-- Touched items left over in the normal queue were already sent from the urgent one.
+		if q == urgent or not touched[index] then
+			dirty[index] = nil
+			ev = state_message(index)
+		end
 		if ev ~= nil then
 			budget = budget - (ev.size or 128)
 			table.insert(events, ev)
@@ -217,6 +224,10 @@ function remote_deliver_midi(max_bytes, port)
 	end
 	if normal.head > normal.tail then
 		normal.head, normal.tail = 1, 0
+		if dump_pending and urgent.tail == 0 then
+			dump_pending = false
+			table.insert(events, remote.make_midi("F0 7D 43 4D 13 F7"))
+		end
 	end
 	return events
 end
@@ -241,12 +252,17 @@ function remote_process_midi(event)
 				if kind == KIND_D then
 					value = value - 8192
 				end
+				if not touched[index] then
+					touched[index] = true
+					dirty[index] = nil -- queue it again, now as urgent
+				end
 				remote.handle_input({time_stamp=event.time_stamp, item=index, value=value})
 				mark(index)
 			end
 		end
 	elseif cmd == 2 then
 		mark_all()
+		dump_pending = true
 	elseif cmd == 3 then
 		pong_pending = true
 	elseif cmd == 4 then

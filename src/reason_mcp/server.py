@@ -322,7 +322,13 @@ def set_tempo(bpm: float) -> dict:
     link = _surface("main")
     item = _require(link, "Tempo BPM")
     whole = int(bpm)
-    _seek_number(link, item, whole, tolerance=0)
+    for _ in range(3):
+        _seek_number(link, item, whole, tolerance=0)
+        link.request_dump()  # confirm against a fresh report, not a late one
+        if _number(link.get(item.key).text) == whole:
+            break
+    else:
+        raise RuntimeError(f"tempo is {link.get(item.key).text}, wanted {whole}")
     frac = round((bpm - whole) * 1000)
     dec = link.find("Tempo Decimal")
     if dec is not None and dec.kind == P.KIND_DELTA:

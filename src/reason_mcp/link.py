@@ -29,6 +29,7 @@ class SurfaceLink:
         self.items = {}  # "V12" -> ItemState
         self.item_rx = {}  # "V12" -> monotonic time of last report
         self.pong = None
+        self.dump_done = False
         self.last_rx = 0.0
         self._cond = threading.Condition()
 
@@ -48,7 +49,6 @@ class SurfaceLink:
         self.out = mido.open_output(out_port)
         self.inp = mido.open_input(in_port, callback=self._on_message)
         self.send_raw(P.ping_message())
-        self.send_raw(P.dump_message())
 
     def close(self):
         for port in (self.inp, self.out):
@@ -72,6 +72,8 @@ class SurfaceLink:
             self.last_rx = time.monotonic()
             if isinstance(parsed, P.Pong):
                 self.pong = parsed
+            elif isinstance(parsed, P.DumpDone):
+                self.dump_done = True
             else:
                 self.items[parsed.key] = parsed
                 self.item_rx[parsed.key] = self.last_rx
@@ -111,14 +113,14 @@ class SurfaceLink:
             self.connect()
         self.out.send(msg)
 
-    def request_dump(self, settle=0.25):
+    def request_dump(self, timeout=20.0):
+        """Ask for every item state and wait until the codec says it sent them all."""
         with self._cond:
             self.items.clear()
+            self.dump_done = False
         self.send_raw(P.dump_message())
-        self.wait_for(lambda s: len(s.items) > 0, timeout=1.5)
-        # The codec skips disabled items silently, so gaps of a few hundred ms are normal.
-        self.wait_quiet(quiet=0.6, timeout=15.0)
-        time.sleep(settle / 4)
+        if self.wait_for(lambda s: s.items or s.dump_done, timeout=1.5):
+            self.wait_for(lambda s: s.dump_done, timeout=timeout)
 
     # -- queries ----------------------------------------------------------------------------
 

@@ -153,3 +153,23 @@ def test_track_name_overtakes_parameter_reports(lua):
     g.remote_set_state(lua.table_from({i + 1: item_index(lua, n) for i, n in enumerate(names)}))
     assert P.parse(to_list(g.remote_deliver_midi(104, 1)[1])[1:-1]).key == "D15"
     assert len(deliver_all(g)) == 100
+
+
+def test_moved_control_overtakes_a_pending_dump_and_is_sent_once(lua):
+    g = lua.globals()
+    names = [f"V{n}" for n in range(1, 101)]
+    for n in names:
+        g.state[item_index(lua, n)] = lua.table_from({"enabled": True, "name": n, "text": n})
+    g.remote_set_state(lua.table_from({i + 1: item_index(lua, n) for i, n in enumerate(names)}))
+    g.remote_process_midi(event(lua, [0xF0, *P.input_message(P.KIND_VALUE, 90, 5000), 0xF7]))
+    keys = [P.parse(m[1:-1]).key for m in deliver_all(g)]
+    assert keys[0] == "V90" and sorted(keys) == sorted(names)
+
+
+def test_dump_ends_with_done_message(lua):
+    g = lua.globals()
+    last = item_index(lua, "V400")  # behind hundreds of disabled items
+    g.state[last] = lua.table_from({"enabled": True, "name": "Last", "text": "x"})
+    g.remote_process_midi(event(lua, [0xF0, *P.dump_message(), 0xF7]))
+    parsed = [P.parse(m[1:-1]) for m in deliver_all(g, max_bytes=104)]
+    assert [type(p) for p in parsed] == [P.ItemState, P.DumpDone]

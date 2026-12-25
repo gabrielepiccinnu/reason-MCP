@@ -9,7 +9,7 @@ KIND_BY_NAME = {"button": KIND_BUTTON, "value": KIND_VALUE, "delta": KIND_DELTA,
 KIND_PREFIX = {KIND_BUTTON: "B", KIND_VALUE: "V", KIND_DELTA: "D", KIND_TEXT: "T"}
 
 CMD_INPUT, CMD_DUMP, CMD_PING = 0x01, 0x02, 0x03
-CMD_STATE, CMD_PONG = 0x10, 0x11
+CMD_STATE, CMD_PONG, CMD_DUMP_DONE = 0x10, 0x11, 0x13
 
 VALUE_MAX = 16383
 MAX_NAME = 48  # codec truncates remotable names to this many characters
@@ -64,8 +64,12 @@ class Pong:
     texts: int
 
 
+class DumpDone:
+    """The codec sent every item state queued by a dump request."""
+
+
 def parse(data):
-    """Parse SysEx data bytes (mido strips F0/F7). Returns ItemState, Pong or None."""
+    """Parse SysEx data bytes (mido strips F0/F7). Returns ItemState, Pong, DumpDone or None."""
     data = list(data)
     if len(data) < 4 or tuple(data[:3]) != HEADER:
         return None
@@ -77,6 +81,8 @@ def parse(data):
         name, _, rest = rest.partition(b"\x00")
         text, _, _ = rest.partition(b"\x00")
         return ItemState(kind, slot, enabled, value, name.decode("ascii", "replace"), text.decode("ascii", "replace"))
+    if cmd == CMD_DUMP_DONE:
+        return DumpDone()
     if cmd == CMD_PONG and len(data) >= 12:
         return Pong(*(_join14(data[i], data[i + 1]) for i in range(4, 12, 2)))
     return None

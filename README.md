@@ -3,8 +3,8 @@
 Control **Reason 13/14** (Reason Studios) from Claude or any other MCP client.
 
 > This is a fork of [igBerroteran/reason-MCP](https://github.com/igBerroteran/reason-MCP) that ports it to macOS and
-> Reason 14, and adds the missing Thor mapping. Status: the simulated tests pass; the macOS / Reason 14 setup has not
-> been confirmed in a live session yet.
+> Reason 14, and adds the missing Thor mapping. Status: confirmed live on macOS with
+> Reason 14.2 (connection, track selection, tempo, mixer, recording a quantized Kong part); not yet retested on Windows.
 
 reason-mcp has two parts that talk to each other. One is an MCP server written in Python. The other is a custom
 **Remote** control-surface codec that runs inside Reason. Remote is the official API that hardware controllers
@@ -177,7 +177,7 @@ What we learned while building this:
 * The real range of a parameter is not exposed by Remote. `set_control(number=…)` searches against the displayed
   text and assumes it grows with the value.
 * Third-party Rack Extensions without a bundled map have no mapped parameters.
-* A full state dump of a large device takes ~10 s because of the 104-byte budget.
+* A full state dump of a large device takes ~20 s because of the 104-byte budget.
 * Notes only reach the selected track when `Claude MCP` is the Master Keyboard (Reason allows one).
 
 ## Disclaimer
